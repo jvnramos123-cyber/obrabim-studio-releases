@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;" />
+  <title>Portal de Acompanhamento de Obra · Portal do Cliente</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --subtle: #F1F5F9;
+      --text: #18181B;
+      --muted: #52525B;
+      --border: #E6ECF2;
+      --border-strong: #D5DFE8;
+      --accent: #0F4C5C;
+      --accent-soft: rgba(15, 76, 92, 0.08);
+      --cta: #D95D24;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+    }
+    html[data-theme="dark"] {
+      --bg: #111214;
+      --surface: #181A1F;
+      --subtle: #22252F;
+      --text: #F4F4F5;
+      --muted: #A1A1AA;
+      --border: #2B2F3B;
+      --border-strong: #3A3F4E;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --cta: #EA6C31;
+      --green: #34D399;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #FBBF24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--cta);
+      border-color: var(--cta);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .input-code {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+    .input-code:focus { border-color: var(--accent); }
+    .lock-screen {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--muted);
+    }
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: transparent;
+    }
+    .badge-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .bar-track {
+      height: 8px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--subtle);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #059669;
+    }
+    .bar-fill-blue { background: var(--accent); }
+    .num { font-variant-numeric: tabular-nums; }
+    .section { margin-top: 20px; }
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .photo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .photo-thumb {
+      width: 92px;
+      height: 74px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-img {
+      max-width: 94vw;
+      max-height: 82vh;
+      border-radius: 10px;
+      background: #000;
+    }
+    .err-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      display: none;
+      text-align: left;
+    }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="lock-screen" class="lock-screen">
+      <div class="card lock-card">
+        <div id="portal-company-badge" class="badge badge-blue" style="margin-bottom:10px;">Portal do Cliente · Acesso do Cliente</div>
+        <h1 id="portal-project-title" style="margin:4px 0 6px;font-size:20px;">Portal de Acompanhamento de Obra</h1>
+        <p id="lock-subtitle" class="muted" style="margin:0 0 18px;">
+          Digite o código de acesso fornecido pela engenharia para visualizar o andamento da obra.
+        </p>
+        <form id="unlock-form" class="stack">
+          <input id="code-input" class="input-code" type="text" autocomplete="off" placeholder="Ex.: OBR-4829" required />
+          <button id="unlock-btn" class="btn btn-primary" type="submit">Acessar Obra</button>
+        </form>
+        <div id="err-box" class="err-box"></div>
+        <p id="portal-generated-hint" class="muted" style="margin:14px 0 0;font-size:12px;">
+          Sincronizado via link seguro · Protegido por criptografia AES-256
+        </p>
+      </div>
+    </div>
+
+    <div id="portal-root" style="display:none;"></div>
+  </div>
+
+  <div id="lightbox" class="modal-bg" role="dialog" aria-modal="true">
+    <div style="text-align:center;">
+      <img id="lightbox-img" class="modal-img" alt="Foto da obra" />
+      <div id="lightbox-cap" style="color:#F4F4F5;font-size:13px;margin-top:8px;"></div>
+      <button id="lightbox-close" class="btn" style="margin-top:10px;">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const lockScreen = document.getElementById('lock-screen');
+      const portalRoot = document.getElementById('portal-root');
+      const form = document.getElementById('unlock-form');
+      const codeInput = document.getElementById('code-input');
+      const unlockBtn = document.getElementById('unlock-btn');
+      const errBox = document.getElementById('err-box');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCap = document.getElementById('lightbox-cap');
+      const lightboxClose = document.getElementById('lightbox-close');
+      
+      let ENCRYPTED_PAYLOAD = null;
+      function decodeHashEnvelope() {
+        const hash = String(window.location.hash || '');
+        const match = hash.match(/[#&?]d=([^&]+)/) || hash.match(/^#d=([^&]+)/);
+        if (!match) return null;
+        let b64 = decodeURIComponent(match[1]).replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4 !== 0) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const jsonText = new TextDecoder().decode(bytes);
+        return JSON.parse(jsonText);
+      }
+      try {
+        const env = decodeHashEnvelope();
+        if (env && env.p) {
+          ENCRYPTED_PAYLOAD = env.p;
+          const badgeEl = document.getElementById('portal-company-badge');
+          const titleEl = document.getElementById('portal-project-title');
+          const genEl = document.getElementById('portal-generated-hint');
+          if (badgeEl && env.c) badgeEl.textContent = 'Portal do Cliente · ' + String(env.c);
+          if (titleEl && env.t) {
+            titleEl.textContent = String(env.t);
+            document.title = String(env.t) + ' · Portal do Cliente';
+          }
+          if (genEl && env.g) {
+            genEl.textContent = 'Atualização gerada em ' + String(env.g) + ' · Protegido por criptografia AES-256';
+          }
+        }
+      } catch (_err) {
+        ENCRYPTED_PAYLOAD = null;
+      }
+    
+      
+      if (!ENCRYPTED_PAYLOAD) {
+        const subEl = document.getElementById('lock-subtitle');
+        if (subEl) subEl.textContent = 'Link incompleto ou inválido. Solicite um novo link do Portal do Cliente à engenharia.';
+        if (unlockBtn) unlockBtn.style.display = 'none';
+        if (codeInput) codeInput.style.display = 'none';
+      }
+    
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      function fmtBRL(v) {
+        return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function showErr(msg) {
+        errBox.textContent = msg;
+        errBox.style.display = 'block';
+      }
+
+      function openPhoto(src, cap) {
+        lightboxImg.src = src;
+        lightboxCap.textContent = cap || '';
+        lightbox.classList.add('open');
+      }
+
+      lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.classList.remove('open');
+      });
+
+      async function decryptWithCode(rawCode) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error('NO_WEBCRYPTO');
+        }
+        if (!ENCRYPTED_PAYLOAD) {
+          throw new Error('NO_PAYLOAD');
+        }
+        const normalized = String(rawCode || '').trim().toUpperCase().replace(/\s+/g, '');
+        const salt = b64ToBytes(ENCRYPTED_PAYLOAD.saltB64);
+        const iv = b64ToBytes(ENCRYPTED_PAYLOAD.ivB64);
+        const ct = b64ToBytes(ENCRYPTED_PAYLOAD.ctB64);
+
+        const baseKey = await window.crypto.subtle.importKey(
+          'raw',
+          new TextEncoder().encode(normalized),
+          'PBKDF2',
+          false,
+          ['deriveKey']
+        );
+        const aesKey = await window.crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: ENCRYPTED_PAYLOAD.iter || 100000, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        const plainBuf = await window.crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: iv },
+          aesKey,
+          ct
+        );
+        return JSON.parse(new TextDecoder().decode(plainBuf));
+      }
+
+      function renderPortal(data) {
+        lockScreen.style.display = 'none';
+        portalRoot.style.display = 'block';
+        portalRoot.innerHTML = '';
+
+        const headerCard = el('div', 'card');
+        const topRow = el('div', 'row');
+        const titleWrap = el('div');
+        titleWrap.appendChild(el('div', 'badge badge-green', 'Portal do Cliente · Somente Leitura'));
+        const h1 = el('h1', '', data.projectName);
+        h1.style.margin = '8px 0 2px';
+        h1.style.fontSize = '22px';
+        titleWrap.appendChild(h1);
+        titleWrap.appendChild(
+          el('div', 'muted', data.clientName + ' · ' + data.cityState + ' · ' + data.typologyLabel + ' · ' + data.areaTotalM2 + ' m²')
+        );
+
+        const themeBtn = el('button', 'btn', 'Alternar Tema');
+        themeBtn.type = 'button';
+        themeBtn.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme');
+          document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+        });
+        topRow.appendChild(titleWrap);
+        topRow.appendChild(themeBtn);
+        headerCard.appendChild(topRow);
+
+        const kpiGrid = el('div', 'kpi-grid');
+
+        const k1 = el('div', 'card');
+        k1.appendChild(el('div', 'muted', 'Avanço Físico Geral'));
+        const k1Val = el('div', 'num', Number(data.overallProgressPercent || 0).toFixed(1) + '%');
+        k1Val.style.fontSize = '24px';
+        k1Val.style.fontWeight = '700';
+        k1.appendChild(k1Val);
+        const track = el('div', 'bar-track');
+        const fill = el('div', 'bar-fill');
+        fill.style.width = Math.min(100, Math.max(0, Number(data.overallProgressPercent || 0))) + '%';
+        track.appendChild(fill);
+        k1.appendChild(track);
+        kpiGrid.appendChild(k1);
+
+        const k2 = el('div', 'card');
+        k2.appendChild(el('div', 'muted', 'Previsão de Entrega'));
+        const k2Val = el('div', 'num', data.endDateBR || '—');
+        k2Val.style.fontSize = '20px';
+        k2Val.style.fontWeight = '700';
+        k2Val.style.marginTop = '4px';
+        k2.appendChild(k2Val);
+        k2.appendChild(
+          el('div', 'muted', data.estimatedDaysRemaining !== null ? data.estimatedDaysRemaining + ' dias corridos até entrega' : data.statusLabel)
+        );
+        kpiGrid.appendChild(k2);
+
+        const k3 = el('div', 'card');
+        k3.appendChild(el('div', 'muted', 'Início da Obra & Status'));
+        const k3Val = el('div', '', data.statusLabel);
+        k3Val.style.fontSize = '20px';
+        k3Val.style.fontWeight = '700';
+        k3Val.style.marginTop = '4px';
+        k3.appendChild(k3Val);
+        k3.appendChild(el('div', 'muted num', 'Início previsto: ' + data.startDateBR));
+        kpiGrid.appendChild(k3);
+
+        headerCard.appendChild(kpiGrid);
+        portalRoot.appendChild(headerCard);
+
+        if (data.welcomeMessage) {
+          const msgCard = el('div', 'card section');
+          msgCard.appendChild(el('div', 'section-title', 'Comunicado da Engenharia'));
+          msgCard.appendChild(el('div', '', data.welcomeMessage));
+          portalRoot.appendChild(msgCard);
+        }
+
+        if (Array.isArray(data.stages) && data.stages.length > 0) {
+          const stCard = el('div', 'card section');
+          stCard.appendChild(el('h2', 'section-title', 'Progresso por Etapa Construtivo'));
+          const stList = el('div', 'stack');
+          data.stages.forEach((st) => {
+            const item = el('div');
+            item.style.padding = '10px 0';
+            item.style.borderTop = '1px solid var(--border)';
+            const r = el('div', 'row');
+            const left = el('div');
+            const nameEl = el('div', '', st.stage);
+            nameEl.style.fontWeight = '600';
+            nameEl.style.fontSize = '14px';
+            left.appendChild(nameEl);
+            left.appendChild(el('div', 'muted num', st.startDateBR + ' a ' + st.endDateBR));
+            const pctEl = el('div', 'num', Number(st.progressPercent || 0).toFixed(1) + '%');
+            pctEl.style.fontWeight = '700';
+            r.appendChild(left);
+            r.appendChild(pctEl);
+            item.appendChild(r);
+            const tr = el('div', 'bar-track');
+            const fl = el('div', 'bar-fill ' + (st.progressPercent >= 99.5 ? '' : 'bar-fill-blue'));
+            fl.style.width = Math.min(100, Math.max(0, Number(st.progressPercent || 0))) + '%';
+            tr.appendChild(fl);
+            item.appendChild(tr);
+            stList.appendChild(item);
+          });
+          stCard.appendChild(stList);
+          portalRoot.appendChild(stCard);
+        }
+
+        if (Array.isArray(data.nextMilestones) && data.nextMilestones.length > 0) {
+          const msCard = el('div', 'card section');
+          msCard.appendChild(el('h2', 'section-title', 'Próximas Frentes & Marcos'));
+          const msList = el('div', 'stack');
+          data.nextMilestones.forEach((m) => {
+            const row = el('div', 'row');
+            row.style.padding = '8px 0';
+            row.style.borderTop = '1px solid var(--border)';
+            const left = el('div');
+            const n = el('div', '', m.name);
+            n.style.fontWeight = '600';
+            n.style.fontSize = '13px';
+            left.appendChild(n);
+            left.appendChild(el('div', 'muted', m.stage + ' · ' + m.startDateBR + ' – ' + m.endDateBR));
+            const b = el('span', 'badge num', m.progressPercent + '%');
+            row.appendChild(left);
+            row.appendChild(b);
+            msList.appendChild(row);
+          });
+          msCard.appendChild(msList);
+          portalRoot.appendChild(msCard);
+        }
+
+        if (Array.isArray(data.rdoUpdates)) {
+          const rdoCard = el('div', 'card section');
+          rdoCard.appendChild(el('h2', 'section-title', 'Diário Fotográfico & Atividades da Obra'));
+          if (data.rdoUpdates.length === 0) {
+            rdoCard.appendChild(el('div', 'muted', 'Nenhum registro compartilhado ainda.'));
+          } else {
+            const rList = el('div', 'stack');
+            data.rdoUpdates.forEach((rdo) => {
+              const box = el('div');
+              box.style.padding = '12px';
+              box.style.borderRadius = '10px';
+              box.style.border = '1px solid var(--border)';
+              box.style.background = 'var(--bg)';
+              const top = el('div', 'row');
+              const dEl = el('strong', 'num', rdo.dateBR);
+              dEl.style.color = 'var(--accent)';
+              top.appendChild(dEl);
+              top.appendChild(
+                el('span', 'badge', 'Manhã: ' + rdo.weatherMorning + ' · Tarde: ' + rdo.weatherAfternoon)
+              );
+              box.appendChild(top);
+              const desc = el('p', '', rdo.activitiesSummary);
+              desc.style.margin = '8px 0 0';
+              desc.style.fontSize = '13px';
+              box.appendChild(desc);
+
+              if (Array.isArray(rdo.photos) && rdo.photos.length > 0) {
+                const pg = el('div', 'photo-grid');
+                rdo.photos.forEach((ph) => {
+                  const img = document.createElement('img');
+                  img.className = 'photo-thumb';
+                  img.src = ph.dataUrl;
+                  img.alt = ph.caption || ph.fileName || 'Foto da obra';
+                  img.addEventListener('click', () => openPhoto(ph.dataUrl, ph.caption || rdo.dateBR));
+                  pg.appendChild(img);
+                });
+                box.appendChild(pg);
+              }
+              rList.appendChild(box);
+            });
+            rdoCard.appendChild(rList);
+          }
+          portalRoot.appendChild(rdoCard);
+        }
+
+        if (data.quality) {
+          const qCard = el('div', 'card section');
+          qCard.appendChild(el('h2', 'section-title', 'Controle de Qualidade & Inspeções NBR'));
+          const info = el(
+            'div',
+            'muted num',
+            data.quality.approvedSheets +
+              ' fichas de verificação aprovadas' +
+              (data.quality.complianceRatePercent !== null
+                ? ' · ' + data.quality.complianceRatePercent + '% de conformidade'
+                : '')
+          );
+          qCard.appendChild(info);
+          if (Array.isArray(data.quality.approvedList) && data.quality.approvedList.length > 0) {
+            const qList = el('div', 'stack');
+            qList.style.marginTop = '10px';
+            data.quality.approvedList.forEach((f) => {
+              const row = el('div', 'row');
+              row.style.padding = '8px 0';
+              row.style.borderTop = '1px solid var(--border)';
+              const left = el('div');
+              left.appendChild(el('div', '', f.code + ' · ' + f.title)).style.fontWeight = '600';
+              left.appendChild(el('div', 'muted', f.stage + ' · ' + f.location + ' (' + f.inspectedAtBR + ')'));
+              row.appendChild(left);
+              row.appendChild(el('span', 'badge badge-green', 'Aprovada'));
+              qList.appendChild(row);
+            });
+            qCard.appendChild(qList);
+          }
+          portalRoot.appendChild(qCard);
+        }
+
+        if (data.contract) {
+          const cCard = el('div', 'card section');
+          cCard.appendChild(el('h2', 'section-title', 'Resumo Financeiro do Contrato'));
+          const cg = el('div', 'kpi-grid');
+          const c1 = el('div');
+          c1.appendChild(el('div', 'muted', 'Valor do Contrato'));
+          const c1v = el('div', 'num', fmtBRL(data.contract.totalContractValue));
+          c1v.style.fontWeight = '700';
+          c1v.style.fontSize = '18px';
+          c1.appendChild(c1v);
+          cg.appendChild(c1);
+
+          if (data.contract.paidByClientValue !== null) {
+            const c2 = el('div');
+            c2.appendChild(el('div', 'muted', 'Medições / Pagamentos Realizados'));
+            const c2v = el('div', 'num', fmtBRL(data.contract.paidByClientValue));
+            c2v.style.fontWeight = '700';
+            c2v.style.fontSize = '18px';
+            c2v.style.color = 'var(--green)';
+            c2.appendChild(c2v);
+            cg.appendChild(c2);
+
+            const c3 = el('div');
+            c3.appendChild(el('div', 'muted', 'Saldo Contratual a Medir'));
+            const c3v = el('div', 'num', fmtBRL(data.contract.remainingValue));
+            c3v.style.fontWeight = '700';
+            c3v.style.fontSize = '18px';
+            c3.appendChild(c3v);
+            cg.appendChild(c3);
+          }
+          cCard.appendChild(cg);
+          portalRoot.appendChild(cCard);
+        }
+
+        const foot = el('div', 'muted section');
+        foot.style.textAlign = 'center';
+        foot.textContent =
+          'Responsável Técnico: ' +
+          data.engineerName +
+          ' (' +
+          data.engineerCrea +
+          ') · ' +
+          data.engineerCompany +
+          ' · Atualizado em ' +
+          data.generatedAtBR;
+        portalRoot.appendChild(foot);
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errBox.style.display = 'none';
+        unlockBtn.disabled = true;
+        unlockBtn.textContent = 'Verificando...';
+        try {
+          const snapshot = await decryptWithCode(codeInput.value);
+          renderPortal(snapshot);
+        } catch (err) {
+          if (err && err.message === 'NO_WEBCRYPTO') {
+            showErr('Abra este arquivo no navegador Chrome, Edge ou Safari para desbloquear com segurança.');
+          } else {
+            showErr('Código inválido para esta obra. Confira com a engenharia e tente novamente.');
+          }
+        } finally {
+          unlockBtn.disabled = false;
+          unlockBtn.textContent = 'Acessar Obra';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
