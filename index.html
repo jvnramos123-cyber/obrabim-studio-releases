@@ -20,8 +20,8 @@
         --border-subtle: #e6ecf2;
         --teal: #0f4c5c;
         --teal-dark: #0b3b47;
-        --orange: #d95d24;
-        --orange-hover: #c24f1b;
+        --orange: #b94613;
+        --orange-hover: #9e3a0e;
         --emerald: #047857;
 
         /* Tokens exatos do WelcomeIsoIntro / IsometricHouseSvg */
@@ -42,6 +42,17 @@
 
       * {
         box-sizing: border-box;
+      }
+
+      ::selection {
+        background: rgba(15, 76, 92, 0.16);
+        color: var(--teal-dark);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 2px;
+        border-radius: 6px;
       }
 
       html {
@@ -151,6 +162,16 @@
         font-size: 12px;
         font-weight: 600;
         color: var(--teal);
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .pill-version:hover {
+        border-color: var(--teal);
+        background: var(--surface-soft);
+      }
+
+      .mobile-nav {
+        display: none;
       }
 
       .dot-live {
@@ -192,6 +213,13 @@
         line-height: 1.12;
         letter-spacing: -0.03em;
         color: var(--ink);
+        text-wrap: balance;
+      }
+
+      h2,
+      h3,
+      .section-title {
+        text-wrap: balance;
       }
 
       .hero-lead {
@@ -220,7 +248,7 @@
         font-size: 14px;
         font-weight: 600;
         border: 1px solid transparent;
-        box-shadow: 0 8px 20px rgba(217, 93, 36, 0.22);
+        box-shadow: 0 8px 20px rgba(185, 70, 19, 0.24);
         cursor: pointer;
         transition: background 0.15s ease, transform 0.12s ease;
       }
@@ -269,6 +297,18 @@
       .btn-ghost:hover {
         color: var(--teal);
         border-color: var(--teal);
+      }
+
+      .hero-smartscreen-hint {
+        margin: 10px 0 0;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      @media (min-width: 769px) {
+        .mobile-only-action {
+          display: none;
+        }
       }
 
       .trust-strip {
@@ -656,16 +696,27 @@
         font-size: 12px;
       }
 
-      .window-dots {
+      .win-brand-left {
         display: inline-flex;
-        gap: 6px;
+        align-items: center;
+        gap: 8px;
+        color: #e4e4e7;
+        font-weight: 500;
       }
 
-      .window-dots span {
-        width: 10px;
-        height: 10px;
-        border-radius: 999px;
-        background: #3f3f46;
+      .win-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: #a1a1aa;
+        font-size: 12px;
+        user-select: none;
+      }
+
+      .win-meta {
+        color: #9ca3af;
+        font-size: 11px;
+        padding-right: 4px;
       }
 
       .app-window img {
@@ -762,11 +813,13 @@
 
       .smartscreen-note {
         margin-top: 18px;
+        max-width: 68ch;
         padding: 14px 18px;
         border-radius: 10px;
         border: 1px solid #fde68a;
         background: #fffbeb;
         font-size: 13px;
+        line-height: 1.6;
         color: #78350f;
       }
 
@@ -824,27 +877,90 @@
         position: fixed;
         inset: 0;
         z-index: 60;
-        background: rgba(15, 23, 42, 0.88);
+        background: rgba(15, 23, 42, 0.9);
         display: none;
         align-items: center;
         justify-content: center;
-        padding: 20px;
+        padding: 64px 16px 20px;
       }
 
       .lightbox.open {
         display: flex;
       }
 
-      .lightbox img {
+      .lightbox-close {
+        position: fixed;
+        top: 14px;
+        right: 16px;
+        z-index: 62;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(15, 23, 42, 0.92);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .lightbox-close:hover {
+        background: var(--teal);
+        border-color: rgba(255, 255, 255, 0.45);
+      }
+
+      .lightbox-stage {
         max-width: 96vw;
-        max-height: 92vh;
+        max-height: calc(100vh - 88px);
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
         border-radius: 10px;
         border: 1px solid #3f3f46;
+        background: #0f172a;
+      }
+
+      .lightbox img {
+        display: block;
+        max-width: 94vw;
+        max-height: calc(100vh - 92px);
+        width: auto;
+        height: auto;
       }
 
       @media (max-width: 920px) {
         .nav-links {
           display: none;
+        }
+        .mobile-nav {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          overflow-x: auto;
+          padding: 0 16px;
+          border-top: 1px solid var(--border-subtle);
+          background: rgba(255, 255, 255, 0.96);
+          scrollbar-width: none;
+        }
+        .mobile-nav::-webkit-scrollbar {
+          display: none;
+        }
+        .mobile-nav a {
+          min-height: 44px;
+          padding: 0 10px;
+          display: inline-flex;
+          align-items: center;
+          white-space: nowrap;
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--muted);
+        }
+        .mobile-nav a:hover {
+          color: var(--teal);
         }
         .hero-grid,
         .grid-2,
@@ -852,7 +968,53 @@
           grid-template-columns: 1fr;
         }
         .hero {
-          padding: 34px 0 28px;
+          padding: 28px 0 28px;
+        }
+        .btn-primary,
+        .btn-secondary,
+        #btn-copy-link {
+          width: 100%;
+          min-height: 46px;
+          justify-content: center;
+        }
+        .pill-version {
+          min-height: 38px;
+          padding: 6px 12px;
+        }
+        .iso-acts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .iso-act-btn {
+          min-height: 44px;
+          padding: 10px 4px;
+        }
+        .showcase-tabs {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .showcase-tab {
+          min-height: 46px;
+          padding: 10px 12px;
+          text-align: left;
+          font-size: 12.5px;
+        }
+        .win-meta {
+          display: none;
+        }
+        .faq-item summary {
+          min-height: 44px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+        }
+        .lightbox img {
+          max-width: none;
+          max-height: none;
+          width: 920px;
+          height: auto;
         }
       }
     </style>
@@ -876,12 +1038,19 @@
         </nav>
 
         <div class="nav-actions">
-          <span class="pill-version tabular">
+          <a href="#instalar" class="pill-version tabular" title="Ir para instalação do Nivela">
             <span class="dot-live" aria-hidden="true"></span>
-            <span id="top-version-text">Última versão</span>
-          </span>
+            <span id="top-version-text">v2.5.2 disponível</span>
+          </a>
         </div>
       </div>
+
+      <nav class="mobile-nav" aria-label="Navegação rápida">
+        <a href="#telas">Telas reais</a>
+        <a href="#para-quem">Para quem é</a>
+        <a href="#instalar">Como instalar</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
     </header>
 
     <main>
@@ -899,20 +1068,24 @@
             <div class="cta-row">
               <a
                 id="btn-download-setup"
-                href="https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/latest"
+                href="https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/download/v2.5.2/Nivela.Setup.2.5.2.exe"
                 class="btn-primary tabular"
               >
-                Baixar Nivela para Windows (.exe)
+                Baixar Nivela v2.5.2 (111,5 MB)
               </a>
               <a
                 id="btn-download-portable"
-                href="https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/latest"
+                href="https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/download/v2.5.2/Nivela.2.5.2.exe"
                 class="btn-secondary tabular"
               >
-                Versão Portátil (.exe)
+                Versão Portátil (96,8 MB)
               </a>
             </div>
-            <div>
+            <p class="hero-smartscreen-hint">
+              Primeira instalação no Windows?
+              <a href="#instalar" class="link-accent">Veja o passo a passo do SmartScreen →</a>
+            </p>
+            <div class="mobile-only-action">
               <button type="button" id="btn-copy-link" class="btn-ghost">
                 Está no celular? Copiar link para baixar no PC
               </button>
@@ -1028,19 +1201,19 @@
         <div class="container">
           <div class="release-strip tabular">
             <div>
-              <strong id="card-release-title">Nivela — Release Oficial</strong>
+              <strong id="card-release-title">Nivela v2.5.2</strong>
               <span
                 id="card-release-meta"
                 style="color: var(--muted); font-size: 13px; margin-left: 8px"
               >
-                Carregando versão mais recente...
+                Publicada em 02/12/2026 · Canal Oficial
               </span>
             </div>
             <div style="display: flex; align-items: center; gap: 14px; font-size: 13px">
-              <span id="card-file-size" style="color: var(--muted)">Windows 10/11 (64-bit)</span>
+              <span id="card-file-size" style="color: var(--muted)">Nivela.Setup.2.5.2.exe · 111,5 MB</span>
               <a
                 id="card-release-link"
-                href="https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/latest"
+                href="https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/tag/v2.5.2"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="link-accent"
@@ -1106,9 +1279,22 @@
 
           <div class="app-window">
             <div class="app-window-bar">
-              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span id="showcase-window-title">Nivela — Visão Geral &amp; Curva S</span>
-              <span>1440×900 · HD Real</span>
+              <span class="win-brand-left">
+                <img
+                  src="./assets/nivela-logo.svg"
+                  alt=""
+                  width="16"
+                  height="16"
+                  style="border-radius: 3px"
+                />
+                <span id="showcase-window-title">Nivela — Visão Geral &amp; Curva S</span>
+              </span>
+              <span class="win-controls" aria-hidden="true">
+                <span class="win-meta">Windows x64 · 1440×900</span>
+                <span>─</span>
+                <span>□</span>
+                <span>×</span>
+              </span>
             </div>
             <img
               id="showcase-img"
@@ -1300,7 +1486,12 @@
 
     <!-- Lightbox -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ampliar tela">
-      <img id="lightbox-img" src="" alt="Prévia ampliada do Nivela" />
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Fechar ampliação">
+        Fechar ×
+      </button>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="Prévia ampliada do Nivela" />
+      </div>
     </div>
 
     <script>
@@ -1643,13 +1834,31 @@
 
         var lightbox = document.getElementById('lightbox');
         var lightboxImg = document.getElementById('lightbox-img');
+        var lightboxClose = document.getElementById('lightbox-close');
+        function closeLightbox() {
+          if (lightbox) lightbox.classList.remove('open');
+        }
         if (showcaseImg && lightbox && lightboxImg) {
           showcaseImg.addEventListener('click', function () {
             lightboxImg.src = showcaseImg.src;
             lightbox.classList.add('open');
+            if (lightboxClose) lightboxClose.focus();
           });
-          lightbox.addEventListener('click', function () {
-            lightbox.classList.remove('open');
+          if (lightboxClose) {
+            lightboxClose.addEventListener('click', function (e) {
+              e.stopPropagation();
+              closeLightbox();
+            });
+          }
+          lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) {
+              closeLightbox();
+            }
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+              closeLightbox();
+            }
           });
         }
 
@@ -1669,9 +1878,8 @@
           });
         }
 
-        // 4. Auto-fetch da última Release no GitHub
-        var apiUrl =
-          'https://api.github.com/repos/jvnramos123-cyber/obrabim-studio-releases/releases/latest';
+        // 4. Auto-fetch da última Release via rota local em cache (evita 403 do GitHub no navegador)
+        var apiUrl = '/api/latest-release';
         var fallbackUrl =
           'https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/latest';
 
@@ -1687,7 +1895,7 @@
           return d.toLocaleDateString('pt-BR');
         }
 
-        fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
+        fetch(apiUrl, { headers: { Accept: 'application/json' } })
           .then(function (r) {
             if (!r.ok) throw new Error('HTTP ' + r.status);
             return r.json();
@@ -1732,6 +1940,9 @@
             if (btnPortable) {
               btnPortable.href =
                 (portableAsset && portableAsset.browser_download_url) || rel.html_url || fallbackUrl;
+              btnPortable.textContent =
+                'Versão Portátil' +
+                (portableAsset && portableAsset.size ? ' (' + fmtMb(portableAsset.size) + ')' : ' (.exe)');
             }
 
             var sizeEl = document.getElementById('card-file-size');
