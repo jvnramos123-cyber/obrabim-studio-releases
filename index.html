@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nivela — Gestão de Obras 4D/5D para Engenharia e Arquitetura</title>
+    <title>Nivela — Do Revit/IFC ao Orçamento SINAPI, Gantt e Compras da Obra</title>
     <meta
       name="description"
-      content="Do modelo Revit/IFC ao orçamento SINAPI, cronograma Gantt e compras da obra — software desktop 4D/5D local-first para Engenheiros (CREA) e Arquitetos (CAU)."
+      content="Software desktop 4D/5D local-first para Engenheiros (CREA) e Arquitetos (CAU): conecte Revit/IFC ao orçamento SINAPI, cronograma Gantt com feriados municipais, compras JIT e Auditora IA."
     />
     <link rel="icon" type="image/svg+xml" href="./assets/nivela-logo.svg" />
     <style>
@@ -29,7 +29,10 @@
         box-sizing: border-box;
       }
 
-      html,
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
         padding: 0;
@@ -45,9 +48,13 @@
         text-decoration: none;
       }
 
+      button {
+        font-family: inherit;
+      }
+
       .container {
         width: 100%;
-        max-width: 1080px;
+        max-width: 1140px;
         margin: 0 auto;
         padding: 0 24px;
       }
@@ -59,11 +66,11 @@
       /* Topbar */
       .topbar {
         border-bottom: 1px solid var(--border-subtle);
-        background: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
         position: sticky;
         top: 0;
-        z-index: 20;
+        z-index: 30;
       }
 
       .topbar-inner {
@@ -77,7 +84,7 @@
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 12px;
+        gap: 11px;
       }
 
       .brand img {
@@ -91,24 +98,38 @@
         font-weight: 700;
         letter-spacing: -0.02em;
         color: var(--teal);
+        line-height: 1.1;
       }
 
       .brand-sub {
-        font-size: 12px;
+        font-size: 11px;
         color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--teal);
       }
 
       .nav-actions {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
       }
 
       .pill-version {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 5px 10px;
+        padding: 5px 11px;
         border-radius: 999px;
         border: 1px solid var(--border);
         background: var(--surface);
@@ -126,13 +147,15 @@
 
       /* Hero */
       .hero {
-        padding: 64px 0 48px;
+        padding: 52px 0 44px;
+        background: radial-gradient(circle at 80% 10%, rgba(15, 76, 92, 0.06), transparent 48%),
+          radial-gradient(circle at 12% 80%, rgba(217, 93, 36, 0.05), transparent 44%);
       }
 
       .hero-grid {
         display: grid;
-        grid-template-columns: 1.25fr 0.95fr;
-        gap: 40px;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 36px;
         align-items: center;
       }
 
@@ -140,33 +163,33 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        font-size: 12px;
-        font-weight: 600;
+        font-size: 11px;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.07em;
         color: var(--orange);
-        margin-bottom: 14px;
+        margin-bottom: 12px;
       }
 
       h1 {
-        margin: 0 0 16px;
-        font-size: clamp(28px, 4vw, 42px);
-        line-height: 1.14;
+        margin: 0 0 14px;
+        font-size: clamp(28px, 3.8vw, 42px);
+        line-height: 1.12;
         letter-spacing: -0.03em;
         color: var(--ink);
       }
 
       .hero-lead {
-        margin: 0 0 28px;
-        font-size: 16px;
+        margin: 0 0 24px;
+        font-size: 15.5px;
         color: var(--muted);
-        max-width: 560px;
+        max-width: 540px;
       }
 
       .cta-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 10px;
         align-items: center;
       }
 
@@ -174,7 +197,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
+        gap: 9px;
         padding: 13px 22px;
         border-radius: 10px;
         background: var(--orange);
@@ -182,7 +205,8 @@
         font-size: 14px;
         font-weight: 600;
         border: 1px solid transparent;
-        box-shadow: 0 6px 18px rgba(217, 93, 36, 0.22);
+        box-shadow: 0 8px 20px rgba(217, 93, 36, 0.22);
+        cursor: pointer;
         transition: background 0.15s ease, transform 0.12s ease;
       }
 
@@ -196,13 +220,14 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        padding: 13px 18px;
+        padding: 12px 16px;
         border-radius: 10px;
         background: var(--surface);
         color: var(--teal);
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
         border: 1px solid var(--border);
+        cursor: pointer;
         transition: border-color 0.15s ease, background 0.15s ease;
       }
 
@@ -211,11 +236,31 @@
         background: var(--surface-soft);
       }
 
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px dashed var(--border);
+        cursor: pointer;
+        margin-top: 12px;
+      }
+
+      .btn-ghost:hover {
+        color: var(--teal);
+        border-color: var(--teal);
+      }
+
       .trust-strip {
-        margin-top: 22px;
+        margin-top: 18px;
         display: flex;
         flex-wrap: wrap;
-        gap: 18px;
+        gap: 16px;
         font-size: 12px;
         color: var(--muted);
       }
@@ -223,7 +268,7 @@
       .trust-strip span {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
       }
 
       .trust-check {
@@ -231,93 +276,301 @@
         font-weight: 700;
       }
 
-      /* Release Card */
-      .release-card {
+      /* 3D Isometric Animated Stage */
+      .iso-stage-card {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 24px;
-        box-shadow: 0 12px 30px rgba(15, 76, 92, 0.06);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 18px 40px rgba(15, 76, 92, 0.08);
       }
 
-      .release-head {
+      .iso-stage-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid var(--border-subtle);
+        margin-bottom: 10px;
       }
 
-      .release-title {
-        font-size: 14px;
+      .iso-badge {
+        font-size: 11px;
         font-weight: 700;
-        color: var(--ink);
+        color: var(--teal);
+        background: rgba(15, 76, 92, 0.08);
+        padding: 4px 10px;
+        border-radius: 999px;
       }
 
-      .release-meta {
+      .iso-step-label {
         font-size: 12px;
+        font-weight: 600;
+        color: var(--orange);
+      }
+
+      .iso-canvas {
+        position: relative;
+        height: 280px;
+        border-radius: 12px;
+        border: 1px solid var(--border-subtle);
+        background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 100%);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .iso-actor {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        transition: opacity 0.45s ease, transform 0.45s ease;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(8px) scale(0.98);
+      }
+
+      .iso-actor.active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      /* Stroke draw animation on Act 0 */
+      @keyframes drawLine {
+        from {
+          stroke-dashoffset: 680;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes floatPulse {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-4px);
+        }
+      }
+
+      .iso-draw-path {
+        stroke-dasharray: 680;
+        stroke-dashoffset: 0;
+      }
+
+      .iso-actor.active .iso-draw-path {
+        animation: drawLine 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .iso-float {
+        animation: floatPulse 3s ease-in-out infinite;
+      }
+
+      .ifc-flow {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .flow-node {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+        text-align: center;
+        min-width: 118px;
+        box-shadow: 0 6px 16px rgba(15, 76, 92, 0.06);
+      }
+
+      .flow-node.highlight {
+        border-color: var(--teal);
+        background: #f0f9ff;
+      }
+
+      .flow-arrow {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--orange);
+      }
+
+      .results-mini-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+      }
+
+      .result-mini-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+      }
+
+      .result-mini-label {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
         color: var(--muted);
+      }
+
+      .result-mini-val {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--teal);
+        margin-top: 4px;
+      }
+
+      .result-mini-sub {
+        font-size: 11px;
+        color: var(--emerald);
         margin-top: 2px;
       }
 
-      .badge-win {
+      .iso-acts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .iso-act-btn {
+        border: none;
+        border-top: 2px solid var(--border);
+        background: transparent;
+        padding: 8px 4px 2px;
         font-size: 11px;
         font-weight: 600;
-        padding: 4px 9px;
-        border-radius: 6px;
-        background: rgba(15, 76, 92, 0.08);
-        color: var(--teal);
-      }
-
-      .release-notes {
-        margin: 16px 0;
-        padding-left: 18px;
-        font-size: 13px;
-        color: #3f3f46;
-      }
-
-      .release-notes li {
-        margin-bottom: 8px;
-      }
-
-      .release-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding-top: 14px;
-        border-top: 1px solid var(--border-subtle);
-        font-size: 12px;
         color: var(--muted);
+        text-align: left;
+        cursor: pointer;
+        transition: color 0.15s ease, border-color 0.15s ease;
       }
 
-      .link-accent {
-        color: var(--teal);
-        font-weight: 600;
+      .iso-act-btn.active {
+        border-top-color: var(--orange);
+        color: var(--ink);
       }
 
-      .link-accent:hover {
-        text-decoration: underline;
-      }
-
-      /* Pillars */
+      /* Showcase Section (Real App Screenshots) */
       .section {
-        padding: 40px 0;
+        padding: 52px 0;
         border-top: 1px solid var(--border-subtle);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
       }
 
       .section-title {
-        margin: 0 0 8px;
-        font-size: 22px;
+        margin: 0 0 6px;
+        font-size: 24px;
         letter-spacing: -0.02em;
         color: var(--ink);
       }
 
       .section-sub {
-        margin: 0 0 28px;
+        margin: 0;
         font-size: 14px;
         color: var(--muted);
+      }
+
+      .showcase-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .showcase-tab {
+        padding: 9px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .showcase-tab:hover {
+        color: var(--teal);
+        border-color: var(--teal);
+      }
+
+      .showcase-tab.active {
+        background: var(--teal);
+        color: #ffffff;
+        border-color: var(--teal);
+      }
+
+      .app-window {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #27272a;
+        background: #14161b;
+        box-shadow: 0 22px 48px rgba(15, 23, 42, 0.18);
+      }
+
+      .app-window-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        background: #1b1e25;
+        border-bottom: 1px solid #2a2e38;
+        color: #a1a1aa;
+        font-size: 12px;
+      }
+
+      .window-dots {
+        display: inline-flex;
+        gap: 6px;
+      }
+
+      .window-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #3f3f46;
+      }
+
+      .app-window img {
+        width: 100%;
+        height: auto;
+        display: block;
+        cursor: zoom-in;
+      }
+
+      .showcase-caption {
+        margin-top: 12px;
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      /* Grids */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
       }
 
       .grid-3 {
@@ -333,12 +586,22 @@
         padding: 20px;
       }
 
+      .card-before {
+        border-color: #fecdd3;
+        background: #fffafb;
+      }
+
+      .card-after {
+        border-color: #a7f3d0;
+        background: #f7fefb;
+      }
+
       .card-tag {
         display: inline-block;
         font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
         color: var(--teal);
         margin-bottom: 8px;
       }
@@ -349,17 +612,19 @@
         color: var(--ink);
       }
 
-      .card p {
+      .card p,
+      .card ul {
         margin: 0;
         font-size: 13px;
         color: var(--muted);
       }
 
-      /* Install Guide */
-      .steps-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
+      .card ul {
+        padding-left: 18px;
+      }
+
+      .card li {
+        margin-bottom: 6px;
       }
 
       .step-num {
@@ -377,7 +642,7 @@
       }
 
       .smartscreen-note {
-        margin-top: 20px;
+        margin-top: 18px;
         padding: 14px 18px;
         border-radius: 10px;
         border: 1px solid #fde68a;
@@ -386,9 +651,48 @@
         color: #78350f;
       }
 
+      /* Release & Notes bar */
+      .release-strip {
+        margin-top: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .faq-item {
+        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        padding: 14px 18px;
+      }
+
+      .faq-item summary {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .faq-item p {
+        margin: 10px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
       footer {
         border-top: 1px solid var(--border-subtle);
-        padding: 28px 0 40px;
+        padding: 26px 0 36px;
         font-size: 12px;
         color: var(--muted);
       }
@@ -401,14 +705,52 @@
         gap: 12px;
       }
 
-      @media (max-width: 860px) {
+      .link-accent {
+        color: var(--teal);
+        font-weight: 600;
+      }
+
+      .link-accent:hover {
+        text-decoration: underline;
+      }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(15, 23, 42, 0.86);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-width: 96vw;
+        max-height: 90vh;
+        border-radius: 10px;
+        border: 1px solid #3f3f46;
+      }
+
+      @media (max-width: 920px) {
+        .nav-links {
+          display: none;
+        }
         .hero-grid,
-        .grid-3,
-        .steps-grid {
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .results-mini-grid {
           grid-template-columns: 1fr;
         }
         .hero {
-          padding: 40px 0 32px;
+          padding: 36px 0 28px;
         }
       }
     </style>
@@ -423,20 +765,19 @@
             <div class="brand-sub">Gestão de Obras 4D/5D</div>
           </div>
         </a>
+
+        <nav class="nav-links" aria-label="Navegação">
+          <a href="#telas">Telas reais</a>
+          <a href="#para-quem">Para quem é</a>
+          <a href="#instalar">Como instalar</a>
+          <a href="#faq">Dúvidas</a>
+        </nav>
+
         <div class="nav-actions">
-          <span class="pill-version tabular" id="top-version-pill">
+          <span class="pill-version tabular">
             <span class="dot-live" aria-hidden="true"></span>
-            <span id="top-version-text">Versão mais recente</span>
+            <span id="top-version-text">Última versão</span>
           </span>
-          <a
-            href="https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary"
-            style="padding: 7px 14px; font-size: 12px"
-          >
-            Histórico de Versões
-          </a>
         </div>
       </div>
     </header>
@@ -448,10 +789,10 @@
             <div class="eyebrow">Software Desktop · Windows 10 / 11 (64-bit)</div>
             <h1>Do modelo BIM ao orçamento SINAPI, cronograma Gantt e compras da obra.</h1>
             <p class="hero-lead">
-              O <strong>Nivela</strong> conecta Revit, OpenBIM <code>.IFC</code> e pranchas
-              <code>.PDF/.DXF</code> ao orçamento analítico 5D, planejamento 4D com feriados
-              municipais, financeiro real e Portal do Cliente — feito para Engenheiros (CREA) e
-              Arquitetos (CAU).
+              Chega de perder dias somando planilha solta ou errando levantamento na mão. O
+              <strong>Nivela</strong> conecta Revit e <code>.IFC</code> direto ao orçamento 5D,
+              Gantt com feriados municipais, suprimentos Just-in-Time e Auditora IA — para
+              Engenheiros (CREA) e Arquitetos (CAU).
             </p>
             <div class="cta-row">
               <a
@@ -469,32 +810,136 @@
                 Versão Portátil (.exe)
               </a>
             </div>
+            <div>
+              <button type="button" id="btn-copy-link" class="btn-ghost">
+                Está no celular? Copiar link para baixar no PC
+              </button>
+            </div>
             <div class="trust-strip">
-              <span><span class="trust-check">✓</span> Dados 100% locais no seu PC</span>
+              <span><span class="trust-check">✓</span> Dados 100% locais (sem mensalidade de nuvem)</span>
               <span><span class="trust-check">✓</span> Conector Revit 1-Clique incluído</span>
               <span><span class="trust-check">✓</span> Atualização automática com SHA-256</span>
             </div>
           </div>
 
-          <aside class="release-card" aria-label="Última versão disponível">
-            <div class="release-head">
-              <div>
-                <div class="release-title tabular" id="card-release-title">Nivela — Release Oficial</div>
-                <div class="release-meta tabular" id="card-release-meta">
-                  Carregando versão mais recente...
-                </div>
-              </div>
-              <span class="badge-win">Win x64</span>
+          <!-- Palco Animado Isométrico 3D -->
+          <div class="iso-stage-card">
+            <div class="iso-stage-head">
+              <span class="iso-badge">Fluxo Automático 4D/5D</span>
+              <span class="iso-step-label" id="iso-act-caption">1. Projeto 3D</span>
             </div>
 
-            <ul class="release-notes" id="card-release-notes">
-              <li>Nova identidade visual Nivela com logo geométrica e temas Claro/Escuro.</li>
-              <li>Visualizador 3D Multi-IFC (modo 4D Gantt) e pranchas 2D .PDF/.DXF.</li>
-              <li>Orçamento 5D SINAPI com Excel dinâmico e Matriz de Compras JIT/Programada.</li>
-            </ul>
+            <div class="iso-canvas" id="iso-canvas">
+              <!-- Ato 0: Casa Isométrica desenhando -->
+              <div class="iso-actor active" data-act="0">
+                <svg viewBox="0 0 280 210" width="265" height="198" fill="none">
+                  <g stroke="#cbd5e1" stroke-width="1">
+                    <path d="M40 148 L140 94 L240 148 L140 198 Z" />
+                    <path d="M90 121 L190 173" />
+                    <path d="M90 173 L190 121" />
+                  </g>
+                  <!-- Volume principal sobrado -->
+                  <path
+                    class="iso-draw-path"
+                    d="M78 134 L140 100 L204 134 L204 166 L140 198 L78 166 Z M140 100 L140 198 M78 134 L140 166 L204 134"
+                    fill="#f8fafc"
+                    stroke="#0F4C5C"
+                    stroke-width="2.2"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Pavimento superior -->
+                  <path
+                    class="iso-draw-path"
+                    d="M84 94 L140 64 L198 94 L198 132 L140 162 L84 132 Z M84 94 L140 124 L198 94 M140 124 L140 162"
+                    fill="#ffffff"
+                    stroke="#0F4C5C"
+                    stroke-width="2.2"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Cobertura + detalhe laranja -->
+                  <path
+                    class="iso-draw-path"
+                    d="M84 94 L140 46 L198 94"
+                    stroke="#D95D24"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <rect x="114" y="138" width="16" height="22" rx="1" fill="#bae6fd" stroke="#0F4C5C" stroke-width="1.3" />
+                  <rect x="158" y="106" width="22" height="14" rx="1" fill="#bae6fd" stroke="#0F4C5C" stroke-width="1.3" />
+                </svg>
+              </div>
 
-            <div class="release-footer tabular">
-              <span id="card-file-size">Instalador verificado via HTTPS</span>
+              <!-- Ato 1: Revit / .IFC -->
+              <div class="iso-actor" data-act="1">
+                <div class="ifc-flow">
+                  <div class="flow-node iso-float">
+                    <div style="font-size: 11px; font-weight: 700; color: #52525b">REVIT / ARCHICAD</div>
+                    <div style="font-size: 20px; font-weight: 800; color: #0F4C5C; margin-top: 4px">.RVT / .IFC</div>
+                    <div style="font-size: 11px; color: #047857; margin-top: 2px">182 grupos extraídos</div>
+                  </div>
+                  <div class="flow-arrow">→</div>
+                  <div class="flow-node highlight">
+                    <img src="./assets/nivela-logo.svg" alt="Nivela" width="38" height="38" style="margin: 0 auto 4px; display: block" />
+                    <div style="font-size: 13px; font-weight: 700; color: #0F4C5C">Nivela Engine</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ato 2: Conciliação Automática -->
+              <div class="iso-actor" data-act="2">
+                <div class="ifc-flow">
+                  <div class="flow-node highlight" style="min-width: 220px">
+                    <img src="./assets/nivela-logo.svg" alt="Nivela" width="44" height="44" style="margin: 0 auto 8px; display: block" />
+                    <div style="font-size: 14px; font-weight: 700; color: #0F4C5C">Auditora IA + SINAPI</div>
+                    <div style="font-size: 12px; color: #52525b; margin-top: 4px">
+                      Sem duplicidades · Feriados municipais aplicados · BDI conciliado
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ato 3: Entregas Finais -->
+              <div class="iso-actor" data-act="3">
+                <div class="results-mini-grid tabular">
+                  <div class="result-mini-card">
+                    <div class="result-mini-label">Orçamento SINAPI</div>
+                    <div class="result-mini-val">R$ 475.403</div>
+                    <div class="result-mini-sub">Curva ABC + Excel</div>
+                  </div>
+                  <div class="result-mini-card">
+                    <div class="result-mini-label">Gantt 4D</div>
+                    <div class="result-mini-val">36 etapas</div>
+                    <div class="result-mini-sub">100% conciliado</div>
+                  </div>
+                  <div class="result-mini-card">
+                    <div class="result-mini-label">Auditora IA</div>
+                    <div class="result-mini-val">100 / 100</div>
+                    <div class="result-mini-sub">0 erros no modelo</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="iso-acts">
+              <button type="button" class="iso-act-btn active" data-act="0">1. Modelo 3D</button>
+              <button type="button" class="iso-act-btn" data-act="1">2. Revit / .IFC</button>
+              <button type="button" class="iso-act-btn" data-act="2">3. Motor Nivela</button>
+              <button type="button" class="iso-act-btn" data-act="3">4. Obra Pronta</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="release-strip tabular">
+            <div>
+              <strong id="card-release-title">Nivela — Release Oficial</strong>
+              <span id="card-release-meta" style="color: var(--muted); font-size: 13px; margin-left: 8px">
+                Carregando versão mais recente...
+              </span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 14px; font-size: 13px">
+              <span id="card-file-size" style="color: var(--muted)">Windows 10/11 (64-bit)</span>
               <a
                 id="card-release-link"
                 href="https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/latest"
@@ -502,121 +947,238 @@
                 rel="noopener noreferrer"
                 class="link-accent"
               >
-                Ver notas completas →
+                Notas da versão →
               </a>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
 
-      <section class="section">
+      <!-- Vitrine com Prints Reais -->
+      <section class="section" id="telas">
         <div class="container">
-          <h2 class="section-title">Engenharia e Arquitetura integradas de ponta a ponta</h2>
-          <p class="section-sub">
-            Tudo o que antes ficava espalhado entre Revit, planilhas soltas e grupos de WhatsApp,
-            organizado em uma prancheta executiva única.
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Veja o Nivela funcionando com uma obra real (299 m²)</h2>
+              <p class="section-sub">
+                Telas reais geradas a partir de modelos federados (.IFC / Revit). Clique na imagem
+                para ampliar.
+              </p>
+            </div>
+          </div>
+
+          <div class="showcase-tabs" role="tablist">
+            <button
+              type="button"
+              class="showcase-tab active"
+              data-src="./assets/screens/visao-geral.jpg"
+              data-title="Nivela — Visão Geral & Curva S"
+              data-caption="Painel executivo consolidando Orçamento SINAPI (R$ 475.403,68), janela com 14 feriados locais descontados e Curva S."
+            >
+              1. Visão Geral &amp; Curva S
+            </button>
+            <button
+              type="button"
+              class="showcase-tab"
+              data-src="./assets/screens/orcamento-sinapi.jpg"
+              data-title="Nivela — Orçamento Analítico SINAPI 5D"
+              data-caption="Planilha sintética e analítica com composições SINAPI por UF, BDI editável, horas de mão de obra e exportação Excel."
+            >
+              2. Orçamento SINAPI 5D
+            </button>
+            <button
+              type="button"
+              class="showcase-tab"
+              data-src="./assets/screens/cronograma-gantt.jpg"
+              data-title="Nivela — Cronograma Gantt 4D / CPM"
+              data-caption="36 atividades sequenciadas fisicamente (fundações → estrutura → alvenaria → cobertura → acabamentos) respeitando feriados municipais."
+            >
+              3. Cronograma Gantt 4D
+            </button>
+            <button
+              type="button"
+              class="showcase-tab"
+              data-src="./assets/screens/auditora-ia.jpg"
+              data-title="Nivela — Auditora IA BIM (Score 100/100)"
+              data-caption="Auditoria automática verificando duplicidades entre disciplinas, taxa de aço/concreto (kg/m² e m³/m²), unidades SINAPI e custo/m²."
+            >
+              4. Auditora IA (100/100)
+            </button>
+          </div>
+
+          <div class="app-window">
+            <div class="app-window-bar">
+              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span id="showcase-window-title">Nivela — Visão Geral &amp; Curva S</span>
+              <span>Win x64 · Offline</span>
+            </div>
+            <img
+              id="showcase-img"
+              src="./assets/screens/visao-geral.jpg"
+              alt="Tela real do Nivela mostrando orçamento SINAPI, Curva S e feriados municipais"
+            />
+          </div>
+          <div class="showcase-caption">
+            <span id="showcase-caption-text">
+              Painel executivo consolidando Orçamento SINAPI (R$ 475.403,68), janela com 14 feriados
+              locais descontados e Curva S.
+            </span>
+            <span style="color: var(--teal); font-weight: 600">Clique na tela para ampliar</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Antes vs Depois + Para quem é -->
+      <section class="section" id="para-quem">
+        <div class="container">
+          <h2 class="section-title">Por que sair das planilhas soltas?</h2>
+          <p class="section-sub" style="margin-bottom: 24px">
+            Feito para quem precisa entregar orçamento preciso rápido e tocar o canteiro sem
+            surpresas no caixa.
           </p>
+
+          <div class="grid-2" style="margin-bottom: 28px">
+            <div class="card card-before">
+              <span class="card-tag" style="color: #be123c">Sem sistema integrado</span>
+              <h3>Planilha solta, levantamento manual e retrabalho</h3>
+              <ul>
+                <li>Dias perdidos puxando metragem do Revit/PDF para o Excel na mão.</li>
+                <li>Risco de esquecer chapisco, fôrma, aço ou contar parede em duplicidade.</li>
+                <li>Orçamento dizendo um valor e cronograma dizendo outro.</li>
+                <li>Telefone sem fio entre Arquiteto, Engenheiro, comprador e cliente.</li>
+              </ul>
+            </div>
+
+            <div class="card card-after">
+              <span class="card-tag" style="color: #047857">Com o Nivela</span>
+              <h3>Tudo conectado do 3D ao canteiro em minutos</h3>
+              <ul>
+                <li>1 clique no Revit ou importação <code>.IFC</code> preenche quantitativos estruturados.</li>
+                <li>Auditora IA acusa duplicidades, erros de unidade e elementos rascunho na hora.</li>
+                <li>Orçamento SINAPI e Gantt 4D conciliados no centavo (Curva S e Excel prontos).</li>
+                <li>Compras separadas em Just-in-Time, Programadas e Estoque pelo prazo do Gantt.</li>
+              </ul>
+            </div>
+          </div>
 
           <div class="grid-3">
             <article class="card">
-              <span class="card-tag">BIM 3D &amp; Pranchas 2D</span>
-              <h3>Revit 1-Clique, IFC &amp; PDF/DXF</h3>
+              <span class="card-tag">Engenheiro na Correria</span>
+              <h3>Mais obras no controle</h3>
               <p>
-                Federe modelos de Arquitetura, Estrutura e MEP com visualizador 3D nativo, modo 4D
-                colorido pelo cronograma e leitura rápida de pranchas .PDF com zoom no scroll.
+                Padronize orçamento SINAPI, Gantt com feriados da cidade e Controle Financeiro Real
+                (CPI/SPI) para tocar várias obras sem viver refém do Excel.
               </p>
             </article>
 
             <article class="card">
-              <span class="card-tag">Orçamento 5D</span>
-              <h3>SINAPI + BDI + Excel Dinâmico</h3>
+              <span class="card-tag">Engenheiro Começando</span>
+              <h3>Segurança no 1º orçamento</h3>
               <p>
-                Importe o CSV oficial da CAIXA ou use a base referencial por UF (Desonerado / Não
-                Desonerado). Exporte Curva ABC, Proposta PDF white-label e Excel com fórmulas.
+                A Auditora IA confere consumo de aço/concreto por m², aponta etapas esquecidas e
+                valida sequência de obra para você orçar sem medo de prejuízo.
               </p>
             </article>
 
             <article class="card">
-              <span class="card-tag">Cronograma 4D</span>
-              <h3>Gantt/CPM + Feriados Municipais</h3>
+              <span class="card-tag">CREA + CAU Conectados</span>
+              <h3>Arquitetura e Obra alinhadas</h3>
               <p>
-                Sequenciamento físico real (pilares → lajes → cobertura → revestimentos),
-                nivelamento automático de equipes e conciliação exata com o orçamento.
-              </p>
-            </article>
-
-            <article class="card">
-              <span class="card-tag">Suprimentos</span>
-              <h3>Compras Just-in-Time &amp; Programadas</h3>
-              <p>
-                Explosão SINAPI conectada às datas do Gantt separando insumos em Just-in-Time,
-                Compra Programada (janelas/pisos) e Estoque de Canteiro.
-              </p>
-            </article>
-
-            <article class="card">
-              <span class="card-tag">Auditora IA</span>
-              <h3>Conferência Automática do Projeto</h3>
-              <p>
-                Detecta duplicidades ARQ × Disciplinas, divergências de tipologia/pavimentos/Drywall,
-                unidades incompatíveis e elementos rascunho antes de fechar a proposta.
-              </p>
-            </article>
-
-            <article class="card">
-              <span class="card-tag">CREA &amp; CAU</span>
-              <h3>Interiores + Portal do Cliente</h3>
-              <p>
-                Memorial de acabamentos por ambiente para Arquitetura (RRT), Financeiro Real/EVM,
-                RDO com fotos, Fichas FVS e link criptografado para acompanhamento do cliente.
+                Módulo dedicado de Interiores &amp; Acabamentos (CAU/RRT) ligado direto ao orçamento
+                e cronograma da execução, com Portal do Cliente criptografado.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section">
+      <!-- Instalação -->
+      <section class="section" id="instalar">
         <div class="container">
           <h2 class="section-title">Como instalar em 1 minuto</h2>
-          <p class="section-sub">
-            Seus projetos ficam salvos com segurança no computador (com backup diário rotativo) e
-            são mantidos automaticamente ao atualizar de versão.
+          <p class="section-sub" style="margin-bottom: 24px">
+            Seus projetos ficam salvos com segurança no seu computador (com backup diário rotativo)
+            e são preservados automaticamente a cada atualização.
           </p>
 
-          <div class="steps-grid">
+          <div class="grid-3">
             <div class="card">
               <div class="step-num">1</div>
               <h3>Baixe o instalador</h3>
               <p>
-                Clique em <strong>Baixar Nivela para Windows (.exe)</strong> acima para obter o
-                instalador oficial mais recente.
+                Clique em <strong>Baixar Nivela para Windows (.exe)</strong> no topo desta página
+                para baixar a versão oficial mais recente.
               </p>
             </div>
             <div class="card">
               <div class="step-num">2</div>
               <h3>Execute no Windows 10/11</h3>
               <p>
-                Abra o arquivo baixado. Em alguns segundos o atalho do <strong>Nivela</strong> já
-                aparece pronto na Área de Trabalho e Menu Iniciar.
+                Abra o instalador baixado. Em poucos segundos o atalho do <strong>Nivela</strong> já
+                fica pronto na Área de Trabalho e no Menu Iniciar.
               </p>
             </div>
             <div class="card">
               <div class="step-num">3</div>
-              <h3>Conecte seu Revit ou IFC</h3>
+              <h3>Conecte Revit, IFC ou PDF</h3>
               <p>
-                Dentro do app, acesse <strong>BIM &amp; 3D → Instalar Botão no Revit</strong> (via
-                pyRevit) ou importe seus arquivos <code>.IFC</code>, <code>.PDF</code> e
-                <code>.DXF</code>.
+                Abra <strong>BIM &amp; 3D → Instalar Botão no Revit</strong> (via pyRevit) ou
+                importe seus arquivos <code>.IFC</code>, <code>.PDF</code> e <code>.DXF</code>.
               </p>
             </div>
           </div>
 
           <div class="smartscreen-note">
-            <strong>Aviso normal do Windows SmartScreen na 1ª instalação:</strong> caso o Windows
-            exiba a tela azul <em>“O Windows protegeu o computador”</em>, clique em{' '}
-            <strong>Mais informações → Executar assim mesmo</strong>. Todas as atualizações futuras
-            acontecem automaticamente por dentro do próprio Nivela com verificação criptográfica
-            SHA-256.
+            <strong>Sobre o aviso do Windows SmartScreen na 1ª instalação:</strong> enquanto estamos
+            em distribuição direta gratuita, o Windows pode exibir
+            <em>“O Windows protegeu o computador”</em> na primeira abertura. Basta clicar em
+            <strong>Mais informações → Executar assim mesmo</strong>. As atualizações seguintes já
+            acontecem dentro do próprio Nivela com validação criptográfica SHA-256.
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="container">
+          <h2 class="section-title">Dúvidas frequentes</h2>
+          <p class="section-sub" style="margin-bottom: 20px">
+            Respostas rápidas antes de instalar no seu computador.
+          </p>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Meus projetos e valores ficam na nuvem ou no meu computador?</summary>
+              <p>
+                100% locais no seu computador (arquitetura local-first). O app funciona mesmo sem
+                internet na obra e faz backup automático diário dos últimos 5 dias.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Consigo usar se meus projetos vierem em IFC (TQS, Eberick, ArchiCAD) ou só Revit?</summary>
+              <p>
+                Os dois. Você tem botão 1-clique dentro do Autodesk Revit (2019–2026+) e também
+                importa múltiplos arquivos <code>.IFC</code> federados, além de plantas
+                <code>.PDF</code> e <code>.DXF</code>.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Posso atualizar o SINAPI com o CSV oficial da CAIXA do meu estado?</summary>
+              <p>
+                Sim. O Nivela já traz base referencial por UF (Desonerado e Não Desonerado) e
+                permite importar o CSV mensal oficial da CAIXA ou calibrar preços regionais na hora.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Quanto custa testar agora?</summary>
+              <p>
+                O download e uso inicial estão abertos nesta fase de validação com engenheiros e
+                arquitetos fundadores, direto pelo instalador oficial acima.
+              </p>
+            </details>
           </div>
         </div>
       </section>
@@ -632,19 +1194,105 @@
             rel="noopener noreferrer"
             class="link-accent"
           >
-            Repositório de Releases
+            Histórico oficial de versões (Windows x64)
           </a>
         </span>
       </div>
     </footer>
 
+    <!-- Lightbox de telas -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ampliar tela">
+      <img id="lightbox-img" src="" alt="Prévia ampliada do Nivela" />
+    </div>
+
     <script>
       (function () {
         document.getElementById('year-now').textContent = String(new Date().getFullYear());
 
+        // 1. Animação Isométrica 3D em 4 atos
+        var captions = [
+          '1. Projeto 3D arquitetônico',
+          '2. Extração Revit / .IFC',
+          '3. Conciliação IA + SINAPI',
+          '4. Orçamento + Gantt prontos',
+        ];
+        var currentAct = 0;
+        var actors = document.querySelectorAll('.iso-actor');
+        var actButtons = document.querySelectorAll('.iso-act-btn');
+        var actCaptionEl = document.getElementById('iso-act-caption');
+
+        function setAct(idx) {
+          currentAct = idx;
+          actors.forEach(function (el) {
+            el.classList.toggle('active', Number(el.getAttribute('data-act')) === idx);
+          });
+          actButtons.forEach(function (btn) {
+            btn.classList.toggle('active', Number(btn.getAttribute('data-act')) === idx);
+          });
+          if (actCaptionEl) actCaptionEl.textContent = captions[idx] || '';
+        }
+
+        actButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setAct(Number(btn.getAttribute('data-act')));
+          });
+        });
+
+        setInterval(function () {
+          setAct((currentAct + 1) % 4);
+        }, 3200);
+
+        // 2. Vitrine interativa de prints reais
+        var tabs = document.querySelectorAll('.showcase-tab');
+        var showcaseImg = document.getElementById('showcase-img');
+        var showcaseTitle = document.getElementById('showcase-window-title');
+        var showcaseCaption = document.getElementById('showcase-caption-text');
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            tabs.forEach(function (t) {
+              t.classList.remove('active');
+            });
+            tab.classList.add('active');
+            if (showcaseImg) showcaseImg.src = tab.getAttribute('data-src');
+            if (showcaseTitle) showcaseTitle.textContent = tab.getAttribute('data-title');
+            if (showcaseCaption) showcaseCaption.textContent = tab.getAttribute('data-caption');
+          });
+        });
+
+        // Lightbox ao clicar na imagem
+        var lightbox = document.getElementById('lightbox');
+        var lightboxImg = document.getElementById('lightbox-img');
+        if (showcaseImg && lightbox && lightboxImg) {
+          showcaseImg.addEventListener('click', function () {
+            lightboxImg.src = showcaseImg.src;
+            lightbox.classList.add('open');
+          });
+          lightbox.addEventListener('click', function () {
+            lightbox.classList.remove('open');
+          });
+        }
+
+        // 3. Botão copiar link p/ abrir no PC
+        var copyBtn = document.getElementById('btn-copy-link');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            var url = window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(function () {
+                copyBtn.textContent = '✓ Link copiado! Cole no WhatsApp ou navegador do PC';
+                setTimeout(function () {
+                  copyBtn.textContent = 'Está no celular? Copiar link para baixar no PC';
+                }, 3200);
+              });
+            }
+          });
+        }
+
+        // 4. Auto-fetch da última Release no GitHub
         var apiUrl =
           'https://api.github.com/repos/jvnramos123-cyber/obrabim-studio-releases/releases/latest';
-        var fallbackReleaseUrl =
+        var fallbackUrl =
           'https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/latest';
 
         function fmtMb(bytes) {
@@ -677,8 +1325,8 @@
               return /\.exe$/i.test(a.name || '') && !/setup/i.test(a.name || '');
             });
 
-            var topPillText = document.getElementById('top-version-text');
-            if (topPillText) topPillText.textContent = tag + ' disponível';
+            var topPill = document.getElementById('top-version-text');
+            if (topPill) topPill.textContent = tag + ' disponível';
 
             var cardTitle = document.getElementById('card-release-title');
             if (cardTitle) cardTitle.textContent = 'Nivela ' + tag;
@@ -687,15 +1335,13 @@
             if (cardMeta) {
               cardMeta.textContent = dateStr
                 ? 'Publicada em ' + dateStr + ' · Canal Oficial'
-                : 'Versão Oficial mais recente';
+                : 'Versão oficial mais recente';
             }
 
             var btnSetup = document.getElementById('btn-download-setup');
             if (btnSetup) {
               btnSetup.href =
-                (setupAsset && setupAsset.browser_download_url) ||
-                rel.html_url ||
-                fallbackReleaseUrl;
+                (setupAsset && setupAsset.browser_download_url) || rel.html_url || fallbackUrl;
               btnSetup.textContent =
                 'Baixar Nivela ' +
                 tag +
@@ -705,47 +1351,17 @@
             var btnPortable = document.getElementById('btn-download-portable');
             if (btnPortable) {
               btnPortable.href =
-                (portableAsset && portableAsset.browser_download_url) ||
-                rel.html_url ||
-                fallbackReleaseUrl;
+                (portableAsset && portableAsset.browser_download_url) || rel.html_url || fallbackUrl;
             }
 
             var sizeEl = document.getElementById('card-file-size');
             if (sizeEl && setupAsset) {
-              sizeEl.textContent =
-                setupAsset.name + ' · ' + fmtMb(setupAsset.size);
+              sizeEl.textContent = setupAsset.name + ' · ' + fmtMb(setupAsset.size);
             }
 
             var linkEl = document.getElementById('card-release-link');
             if (linkEl && rel.html_url) {
               linkEl.href = rel.html_url;
-            }
-
-            if (rel.body) {
-              var lines = rel.body
-                .split(/\r?\n/)
-                .map(function (l) {
-                  return l.trim();
-                })
-                .filter(function (l) {
-                  return l.startsWith('- ') || l.startsWith('* ');
-                })
-                .map(function (l) {
-                  return l.replace(/^[-*]\s+/, '').replace(/\*\*/g, '').replace(/`/g, '');
-                })
-                .slice(0, 4);
-
-              if (lines.length > 0) {
-                var ul = document.getElementById('card-release-notes');
-                if (ul) {
-                  ul.innerHTML = '';
-                  lines.forEach(function (txt) {
-                    var li = document.createElement('li');
-                    li.textContent = txt;
-                    ul.appendChild(li);
-                  });
-                }
-              }
             }
           })
           .catch(function () {
