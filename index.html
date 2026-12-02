@@ -23,6 +23,21 @@
         --orange: #d95d24;
         --orange-hover: #c24f1b;
         --emerald: #047857;
+
+        /* Tokens exatos do WelcomeIsoIntro / IsometricHouseSvg */
+        --ob-iso-stroke: #0f4c5c;
+        --ob-iso-stroke-soft: rgba(15, 76, 92, 0.35);
+        --ob-iso-accent: #d95d24;
+        --ob-iso-green: #059669;
+        --ob-iso-wall-top: rgba(255, 255, 255, 0.96);
+        --ob-iso-wall-y: rgba(241, 245, 249, 0.96);
+        --ob-iso-wall-x: rgba(226, 232, 240, 0.96);
+        --ob-iso-slab-top: rgba(15, 76, 92, 0.12);
+        --ob-iso-slab-y: rgba(15, 76, 92, 0.18);
+        --ob-iso-slab-x: rgba(15, 76, 92, 0.25);
+        --ob-iso-glass: rgba(15, 76, 92, 0.18);
+        --ob-iso-rail: rgba(217, 93, 36, 0.14);
+        --ob-iso-plinth: rgba(15, 76, 92, 0.05);
       }
 
       * {
@@ -54,7 +69,7 @@
 
       .container {
         width: 100%;
-        max-width: 1140px;
+        max-width: 1160px;
         margin: 0 auto;
         padding: 0 24px;
       }
@@ -66,7 +81,7 @@
       /* Topbar */
       .topbar {
         border-bottom: 1px solid var(--border-subtle);
-        background: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.92);
         backdrop-filter: blur(10px);
         position: sticky;
         top: 0;
@@ -147,14 +162,14 @@
 
       /* Hero */
       .hero {
-        padding: 52px 0 44px;
-        background: radial-gradient(circle at 80% 10%, rgba(15, 76, 92, 0.06), transparent 48%),
-          radial-gradient(circle at 12% 80%, rgba(217, 93, 36, 0.05), transparent 44%);
+        padding: 48px 0 40px;
+        background: radial-gradient(circle at 82% 14%, rgba(15, 76, 92, 0.055), transparent 48%),
+          radial-gradient(circle at 12% 80%, rgba(217, 93, 36, 0.045), transparent 44%);
       }
 
       .hero-grid {
         display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
+        grid-template-columns: 1.02fr 0.98fr;
         gap: 36px;
         align-items: center;
       }
@@ -173,7 +188,7 @@
 
       h1 {
         margin: 0 0 14px;
-        font-size: clamp(28px, 3.8vw, 42px);
+        font-size: clamp(28px, 3.7vw, 41px);
         line-height: 1.12;
         letter-spacing: -0.03em;
         color: var(--ink);
@@ -276,191 +291,295 @@
         font-weight: 700;
       }
 
-      /* 3D Isometric Animated Stage */
+      /* Palco Original do App (WelcomeIsoIntro portado fielmente) */
       .iso-stage-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: 20px;
+        background: #f7f6f3;
+        border: 1px solid #d4d1c7;
+        border-radius: 16px;
+        padding: 18px;
         box-shadow: 0 18px 40px rgba(15, 76, 92, 0.08);
       }
 
-      .iso-stage-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 10px;
+      .ob-blueprint-grid {
+        background-image: linear-gradient(to right, rgba(24, 24, 27, 0.048) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(24, 24, 27, 0.048) 1px, transparent 1px);
+        background-size: 26px 26px;
+        animation: ob-grid-float 13s ease-in-out infinite;
       }
 
-      .iso-badge {
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--teal);
-        background: rgba(15, 76, 92, 0.08);
-        padding: 4px 10px;
-        border-radius: 999px;
+      @keyframes ob-grid-float {
+        0% {
+          background-position: 0px 0px;
+        }
+        50% {
+          background-position: 24px -52px;
+        }
+        100% {
+          background-position: 0px 0px;
+        }
       }
 
-      .iso-step-label {
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--orange);
-      }
-
-      .iso-canvas {
-        position: relative;
-        height: 280px;
-        border-radius: 12px;
-        border: 1px solid var(--border-subtle);
-        background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 100%);
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .iso-actor {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-        transition: opacity 0.45s ease, transform 0.45s ease;
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(8px) scale(0.98);
-      }
-
-      .iso-actor.active {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        pointer-events: auto;
-      }
-
-      /* Stroke draw animation on Act 0 */
-      @keyframes drawLine {
+      @keyframes ob-draw-stroke {
         from {
-          stroke-dashoffset: 680;
+          stroke-dashoffset: var(--ob-len, 300);
         }
         to {
           stroke-dashoffset: 0;
         }
       }
 
-      @keyframes floatPulse {
-        0%,
+      @keyframes ob-fill-in {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes ob-scan-sweep {
+        0% {
+          transform: translateY(-64px);
+          opacity: 0;
+        }
+        18%,
+        82% {
+          opacity: 0.95;
+        }
         100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-4px);
+          transform: translateY(64px);
+          opacity: 0;
         }
       }
 
-      .iso-draw-path {
-        stroke-dasharray: 680;
-        stroke-dashoffset: 0;
+      @keyframes ob-ring-pulse {
+        0% {
+          transform: scale(0.86);
+          opacity: 0.78;
+        }
+        100% {
+          transform: scale(1.26);
+          opacity: 0;
+        }
       }
 
-      .iso-actor.active .iso-draw-path {
-        animation: drawLine 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      .ob-draw {
+        stroke-dasharray: var(--ob-len, 300);
+        stroke-dashoffset: var(--ob-len, 300);
+        animation: ob-draw-stroke 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
-      .iso-float {
-        animation: floatPulse 3s ease-in-out infinite;
+      .ob-fill {
+        opacity: 0;
+        animation: ob-fill-in 0.55s ease-out forwards;
       }
 
-      .ifc-flow {
+      .ob-d1 {
+        animation-delay: 0.04s;
+      }
+      .ob-d2 {
+        animation-delay: 0.24s;
+      }
+      .ob-d3 {
+        animation-delay: 0.44s;
+      }
+      .ob-d4 {
+        animation-delay: 0.66s;
+      }
+      .ob-fill-d1 {
+        animation-delay: 0.35s;
+      }
+      .ob-fill-d2 {
+        animation-delay: 0.58s;
+      }
+      .ob-fill-d3 {
+        animation-delay: 0.78s;
+      }
+
+      .ob-scan-beam {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 50%;
+        height: 2px;
+        background: #0f4c5c;
+        box-shadow: 0 0 12px rgba(15, 76, 92, 0.45);
+        pointer-events: none;
+        animation: ob-scan-sweep 1.15s ease-in-out 0.95s 1 both;
+      }
+
+      .ob-ring {
+        position: absolute;
+        width: 112px;
+        height: 112px;
+        border-radius: 16px;
+        border: 2px solid #0f4c5c;
+        animation: ob-ring-pulse 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .ob-ease-expo {
+        transition: all 620ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .iso-stage-viewport {
+        position: relative;
+        height: 318px;
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid #e5e3dc;
+        overflow: hidden;
+      }
+
+      .iso-layer {
+        position: absolute;
+        inset: 0;
         display: flex;
         align-items: center;
-        gap: 18px;
-        flex-wrap: wrap;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      .ifc-doc-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .ifc-doc-tile {
+        width: 80px;
+        height: 96px;
+        border-radius: 10px;
+        border: 1px solid #d4d1c7;
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgba(24, 24, 27, 0.06);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
       }
 
-      .flow-node {
-        background: #ffffff;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 14px 16px;
-        text-align: center;
-        min-width: 118px;
-        box-shadow: 0 6px 16px rgba(15, 76, 92, 0.06);
-      }
-
-      .flow-node.highlight {
-        border-color: var(--teal);
-        background: #f0f9ff;
-      }
-
-      .flow-arrow {
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--orange);
-      }
-
-      .results-mini-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-        width: 100%;
-      }
-
-      .result-mini-card {
-        background: #ffffff;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px;
-      }
-
-      .result-mini-label {
-        font-size: 10px;
-        font-weight: 700;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .result-mini-val {
-        font-size: 15px;
-        font-weight: 700;
-        color: var(--teal);
-        margin-top: 4px;
-      }
-
-      .result-mini-sub {
-        font-size: 11px;
-        color: var(--emerald);
+      .ifc-badge {
         margin-top: 2px;
+        border-radius: 4px;
+        background: #0f4c5c;
+        color: #ffffff;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+      }
+
+      .nivela-receiver-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 12px;
+        border: 1px solid #d4d1c7;
+        background: #ffffff;
+        padding: 20px 28px;
+        box-shadow: 0 10px 24px rgba(15, 76, 92, 0.1);
+        text-align: center;
+      }
+
+      .results-panel {
+        width: 100%;
+        max-width: 440px;
+        border-radius: 12px;
+        border: 1px solid #d4d1c7;
+        background: #ffffff;
+        box-shadow: 0 10px 26px rgba(15, 76, 92, 0.09);
+        overflow: hidden;
+      }
+
+      .results-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        border-bottom: 1px solid #e5e3dc;
+        background: #faf9f6;
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+
+      .results-tab-btn {
+        border-radius: 5px;
+        border: 1px solid #e5e3dc;
+        background: #f1efea;
+        color: #52525b;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .results-tab-btn.active {
+        border-color: #0f4c5c;
+        background: rgba(15, 76, 92, 0.1);
+        color: #0f4c5c;
+      }
+
+      .results-body {
+        padding: 14px;
+        font-size: 12px;
+      }
+
+      .results-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 7px 0;
+        border-bottom: 1px solid #e5e3dc;
+      }
+
+      .results-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
       }
 
       .iso-acts {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px;
+        gap: 8px;
         margin-top: 12px;
       }
 
       .iso-act-btn {
         border: none;
-        border-top: 2px solid var(--border);
+        border-top: 2px solid #d4d1c7;
         background: transparent;
-        padding: 8px 4px 2px;
+        padding: 8px 2px 2px;
         font-size: 11px;
         font-weight: 600;
-        color: var(--muted);
+        color: #52525b;
         text-align: left;
         cursor: pointer;
         transition: color 0.15s ease, border-color 0.15s ease;
       }
 
       .iso-act-btn.active {
-        border-top-color: var(--orange);
-        color: var(--ink);
+        border-top-color: #d95d24;
+        color: #18181b;
       }
 
-      /* Showcase Section (Real App Screenshots) */
+      /* Release bar */
+      .release-strip {
+        margin-top: 24px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      /* Showcase Section (Real HD App PNG Screenshots) */
       .section {
         padding: 52px 0;
         border-top: 1px solid var(--border-subtle);
@@ -472,7 +591,7 @@
         align-items: flex-end;
         justify-content: space-between;
         gap: 16px;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
       }
 
       .section-title {
@@ -523,7 +642,7 @@
         overflow: hidden;
         border: 1px solid #27272a;
         background: #14161b;
-        box-shadow: 0 22px 48px rgba(15, 23, 42, 0.18);
+        box-shadow: 0 22px 48px rgba(15, 23, 42, 0.2);
       }
 
       .app-window-bar {
@@ -651,20 +770,6 @@
         color: #78350f;
       }
 
-      /* Release & Notes bar */
-      .release-strip {
-        margin-top: 22px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 18px 20px;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-      }
-
       .faq-list {
         display: grid;
         gap: 10px;
@@ -719,7 +824,7 @@
         position: fixed;
         inset: 0;
         z-index: 60;
-        background: rgba(15, 23, 42, 0.86);
+        background: rgba(15, 23, 42, 0.88);
         display: none;
         align-items: center;
         justify-content: center;
@@ -732,7 +837,7 @@
 
       .lightbox img {
         max-width: 96vw;
-        max-height: 90vh;
+        max-height: 92vh;
         border-radius: 10px;
         border: 1px solid #3f3f46;
       }
@@ -746,11 +851,8 @@
         .grid-3 {
           grid-template-columns: 1fr;
         }
-        .results-mini-grid {
-          grid-template-columns: 1fr;
-        }
         .hero {
-          padding: 36px 0 28px;
+          padding: 34px 0 28px;
         }
       }
     </style>
@@ -816,116 +918,109 @@
               </button>
             </div>
             <div class="trust-strip">
-              <span><span class="trust-check">✓</span> Dados 100% locais (sem mensalidade de nuvem)</span>
+              <span><span class="trust-check">✓</span> Dados 100% locais no seu PC</span>
               <span><span class="trust-check">✓</span> Conector Revit 1-Clique incluído</span>
               <span><span class="trust-check">✓</span> Atualização automática com SHA-256</span>
             </div>
           </div>
 
-          <!-- Palco Animado Isométrico 3D -->
+          <!-- Palco Animado Original do App (WelcomeIsoIntro) -->
           <div class="iso-stage-card">
-            <div class="iso-stage-head">
-              <span class="iso-badge">Fluxo Automático 4D/5D</span>
-              <span class="iso-step-label" id="iso-act-caption">1. Projeto 3D</span>
-            </div>
-
-            <div class="iso-canvas" id="iso-canvas">
-              <!-- Ato 0: Casa Isométrica desenhando -->
-              <div class="iso-actor active" data-act="0">
-                <svg viewBox="0 0 280 210" width="265" height="198" fill="none">
-                  <g stroke="#cbd5e1" stroke-width="1">
-                    <path d="M40 148 L140 94 L240 148 L140 198 Z" />
-                    <path d="M90 121 L190 173" />
-                    <path d="M90 173 L190 121" />
-                  </g>
-                  <!-- Volume principal sobrado -->
-                  <path
-                    class="iso-draw-path"
-                    d="M78 134 L140 100 L204 134 L204 166 L140 198 L78 166 Z M140 100 L140 198 M78 134 L140 166 L204 134"
-                    fill="#f8fafc"
-                    stroke="#0F4C5C"
-                    stroke-width="2.2"
-                    stroke-linejoin="round"
-                  />
-                  <!-- Pavimento superior -->
-                  <path
-                    class="iso-draw-path"
-                    d="M84 94 L140 64 L198 94 L198 132 L140 162 L84 132 Z M84 94 L140 124 L198 94 M140 124 L140 162"
-                    fill="#ffffff"
-                    stroke="#0F4C5C"
-                    stroke-width="2.2"
-                    stroke-linejoin="round"
-                  />
-                  <!-- Cobertura + detalhe laranja -->
-                  <path
-                    class="iso-draw-path"
-                    d="M84 94 L140 46 L198 94"
-                    stroke="#D95D24"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <rect x="114" y="138" width="16" height="22" rx="1" fill="#bae6fd" stroke="#0F4C5C" stroke-width="1.3" />
-                  <rect x="158" y="106" width="22" height="14" rx="1" fill="#bae6fd" stroke="#0F4C5C" stroke-width="1.3" />
-                </svg>
+            <div class="iso-stage-viewport ob-blueprint-grid" id="iso-stage-viewport">
+              <!-- ATOR 1: SOBRADO ISOMÉTRICO 3D REAL -->
+              <div
+                id="actor-house"
+                class="iso-layer ob-ease-expo"
+                style="opacity: 1; transform: scale(1)"
+              >
+                <div
+                  id="house-svg-host"
+                  style="position: relative; display: flex; align-items: center; justify-content: center"
+                ></div>
               </div>
 
-              <!-- Ato 1: Revit / .IFC -->
-              <div class="iso-actor" data-act="1">
-                <div class="ifc-flow">
-                  <div class="flow-node iso-float">
-                    <div style="font-size: 11px; font-weight: 700; color: #52525b">REVIT / ARCHICAD</div>
-                    <div style="font-size: 20px; font-weight: 800; color: #0F4C5C; margin-top: 4px">.RVT / .IFC</div>
-                    <div style="font-size: 11px; color: #047857; margin-top: 2px">182 grupos extraídos</div>
+              <!-- ATOR 2: ARQUIVO .IFC -->
+              <div
+                id="actor-ifc"
+                class="iso-layer ob-ease-expo"
+                style="opacity: 0; transform: scale(0.5)"
+              >
+                <div class="ifc-doc-card">
+                  <div class="ifc-doc-tile">
+                    <svg viewBox="0 0 64 76" width="46" height="54" fill="none" aria-hidden="true">
+                      <path
+                        d="M10 6H42L54 18V70H10V6Z"
+                        stroke="#18181B"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                      />
+                      <path d="M42 6V18H54" stroke="#0F4C5C" stroke-width="2" stroke-linejoin="round" />
+                      <path
+                        d="M18 34H46M18 44H38"
+                        stroke="#18181B"
+                        stroke-width="1.5"
+                        stroke-opacity="0.45"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <span class="ifc-badge">.IFC</span>
                   </div>
-                  <div class="flow-arrow">→</div>
-                  <div class="flow-node highlight">
-                    <img src="./assets/nivela-logo.svg" alt="Nivela" width="38" height="38" style="margin: 0 auto 4px; display: block" />
-                    <div style="font-size: 13px; font-weight: 700; color: #0F4C5C">Nivela Engine</div>
-                  </div>
+                  <span style="font-family: ui-monospace, monospace; font-size: 11px; color: #52525b">
+                    sobrado_obra.ifc
+                  </span>
                 </div>
               </div>
 
-              <!-- Ato 2: Conciliação Automática -->
-              <div class="iso-actor" data-act="2">
-                <div class="ifc-flow">
-                  <div class="flow-node highlight" style="min-width: 220px">
-                    <img src="./assets/nivela-logo.svg" alt="Nivela" width="44" height="44" style="margin: 0 auto 8px; display: block" />
-                    <div style="font-size: 14px; font-weight: 700; color: #0F4C5C">Auditora IA + SINAPI</div>
-                    <div style="font-size: 12px; color: #52525b; margin-top: 4px">
-                      Sem duplicidades · Feriados municipais aplicados · BDI conciliado
+              <!-- ATOR 3: RECEPTOR NIVELA À DIREITA -->
+              <div
+                id="actor-nivela"
+                class="iso-layer ob-ease-expo"
+                style="opacity: 0; transform: translate(114px, 0px) scale(0.94)"
+              >
+                <div style="position: relative; display: flex; align-items: center; justify-content: center">
+                  <div id="nivela-ring" class="ob-ring" style="display: none"></div>
+                  <div class="nivela-receiver-card">
+                    <img src="./assets/nivela-logo.svg" alt="Nivela" width="38" height="38" />
+                    <div>
+                      <div style="font-size: 13px; font-weight: 700; color: #18181b">Nivela</div>
+                      <div id="nivela-status-text" style="font-size: 12px; color: #52525b">
+                        Importando .IFC...
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Ato 3: Entregas Finais -->
-              <div class="iso-actor" data-act="3">
-                <div class="results-mini-grid tabular">
-                  <div class="result-mini-card">
-                    <div class="result-mini-label">Orçamento SINAPI</div>
-                    <div class="result-mini-val">R$ 475.403</div>
-                    <div class="result-mini-sub">Curva ABC + Excel</div>
+              <!-- ATOR 4: RESULTADOS GERADOS AUTOMATICAMENTE -->
+              <div
+                id="actor-results"
+                class="iso-layer ob-ease-expo"
+                style="opacity: 0; transform: scale(0.94); padding: 10px"
+              >
+                <div class="results-panel">
+                  <div class="results-head">
+                    <div style="display: flex; align-items: center; gap: 7px; font-weight: 600">
+                      <span
+                        style="width: 8px; height: 8px; border-radius: 999px; background: #059669"
+                      ></span>
+                      <span>Análise gerada automaticamente</span>
+                    </div>
+                    <div style="display: flex; gap: 4px">
+                      <button type="button" class="results-tab-btn active" data-rtab="0">BIM</button>
+                      <button type="button" class="results-tab-btn" data-rtab="1">SINAPI 5D</button>
+                      <button type="button" class="results-tab-btn" data-rtab="2">Gantt 4D</button>
+                    </div>
                   </div>
-                  <div class="result-mini-card">
-                    <div class="result-mini-label">Gantt 4D</div>
-                    <div class="result-mini-val">36 etapas</div>
-                    <div class="result-mini-sub">100% conciliado</div>
-                  </div>
-                  <div class="result-mini-card">
-                    <div class="result-mini-label">Auditora IA</div>
-                    <div class="result-mini-val">100 / 100</div>
-                    <div class="result-mini-sub">0 erros no modelo</div>
-                  </div>
+                  <div class="results-body tabular" id="results-tab-body"></div>
                 </div>
               </div>
             </div>
 
             <div class="iso-acts">
               <button type="button" class="iso-act-btn active" data-act="0">1. Modelo 3D</button>
-              <button type="button" class="iso-act-btn" data-act="1">2. Revit / .IFC</button>
-              <button type="button" class="iso-act-btn" data-act="2">3. Motor Nivela</button>
-              <button type="button" class="iso-act-btn" data-act="3">4. Obra Pronta</button>
+              <button type="button" class="iso-act-btn" data-act="1">2. Extrair .IFC</button>
+              <button type="button" class="iso-act-btn" data-act="2">3. Ler no Nivela</button>
+              <button type="button" class="iso-act-btn" data-act="3">4. Resultados</button>
             </div>
           </div>
         </div>
@@ -934,7 +1029,10 @@
           <div class="release-strip tabular">
             <div>
               <strong id="card-release-title">Nivela — Release Oficial</strong>
-              <span id="card-release-meta" style="color: var(--muted); font-size: 13px; margin-left: 8px">
+              <span
+                id="card-release-meta"
+                style="color: var(--muted); font-size: 13px; margin-left: 8px"
+              >
                 Carregando versão mais recente...
               </span>
             </div>
@@ -954,15 +1052,15 @@
         </div>
       </section>
 
-      <!-- Vitrine com Prints Reais -->
+      <!-- Vitrine com Prints HD Reais (1440x900 PNG diretos do app) -->
       <section class="section" id="telas">
         <div class="container">
           <div class="section-head">
             <div>
-              <h2 class="section-title">Veja o Nivela funcionando com uma obra real (299 m²)</h2>
+              <h2 class="section-title">Veja o Nivela rodando em alta definição (Sobrado 299 m²)</h2>
               <p class="section-sub">
-                Telas reais geradas a partir de modelos federados (.IFC / Revit). Clique na imagem
-                para ampliar.
+                Capturas reais direto do aplicativo desktop. Clique na tela para ampliar em tamanho
+                real.
               </p>
             </div>
           </div>
@@ -971,16 +1069,16 @@
             <button
               type="button"
               class="showcase-tab active"
-              data-src="./assets/screens/visao-geral.jpg"
+              data-src="./assets/screens/visao-geral.png"
               data-title="Nivela — Visão Geral & Curva S"
-              data-caption="Painel executivo consolidando Orçamento SINAPI (R$ 475.403,68), janela com 14 feriados locais descontados e Curva S."
+              data-caption="Painel executivo consolidando Orçamento SINAPI (R$ 468.747,51), 17 feriados locais descontados e Curva S prevista."
             >
               1. Visão Geral &amp; Curva S
             </button>
             <button
               type="button"
               class="showcase-tab"
-              data-src="./assets/screens/orcamento-sinapi.jpg"
+              data-src="./assets/screens/orcamento-sinapi.png"
               data-title="Nivela — Orçamento Analítico SINAPI 5D"
               data-caption="Planilha sintética e analítica com composições SINAPI por UF, BDI editável, horas de mão de obra e exportação Excel."
             >
@@ -989,20 +1087,20 @@
             <button
               type="button"
               class="showcase-tab"
-              data-src="./assets/screens/cronograma-gantt.jpg"
+              data-src="./assets/screens/cronograma-gantt.png"
               data-title="Nivela — Cronograma Gantt 4D / CPM"
-              data-caption="36 atividades sequenciadas fisicamente (fundações → estrutura → alvenaria → cobertura → acabamentos) respeitando feriados municipais."
+              data-caption="36 atividades sequenciadas fisicamente com folga CPM, caminho crítico em destaque e feriados municipais marcados."
             >
               3. Cronograma Gantt 4D
             </button>
             <button
               type="button"
               class="showcase-tab"
-              data-src="./assets/screens/auditora-ia.jpg"
-              data-title="Nivela — Auditora IA BIM (Score 100/100)"
-              data-caption="Auditoria automática verificando duplicidades entre disciplinas, taxa de aço/concreto (kg/m² e m³/m²), unidades SINAPI e custo/m²."
+              data-src="./assets/screens/auditora-ia.png"
+              data-title="Nivela — Auditora IA BIM"
+              data-caption="Auditoria automática apontando paredes REV em alvenaria, etapas ausentes no IFC e desvios técnicos com correção em 1 clique."
             >
-              4. Auditora IA (100/100)
+              4. Auditora IA BIM
             </button>
           </div>
 
@@ -1010,18 +1108,18 @@
             <div class="app-window-bar">
               <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
               <span id="showcase-window-title">Nivela — Visão Geral &amp; Curva S</span>
-              <span>Win x64 · Offline</span>
+              <span>1440×900 · HD Real</span>
             </div>
             <img
               id="showcase-img"
-              src="./assets/screens/visao-geral.jpg"
-              alt="Tela real do Nivela mostrando orçamento SINAPI, Curva S e feriados municipais"
+              src="./assets/screens/visao-geral.png"
+              alt="Captura em alta definição do aplicativo Nivela mostrando Visão Geral, Orçamento SINAPI e Curva S"
             />
           </div>
           <div class="showcase-caption">
             <span id="showcase-caption-text">
-              Painel executivo consolidando Orçamento SINAPI (R$ 475.403,68), janela com 14 feriados
-              locais descontados e Curva S.
+              Painel executivo consolidando Orçamento SINAPI (R$ 468.747,51), 17 feriados locais
+              descontados e Curva S prevista.
             </span>
             <span style="color: var(--teal); font-weight: 600">Clique na tela para ampliar</span>
           </div>
@@ -1200,7 +1298,7 @@
       </div>
     </footer>
 
-    <!-- Lightbox de telas -->
+    <!-- Lightbox -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ampliar tela">
       <img id="lightbox-img" src="" alt="Prévia ampliada do Nivela" />
     </div>
@@ -1209,40 +1307,323 @@
       (function () {
         document.getElementById('year-now').textContent = String(new Date().getFullYear());
 
-        // 1. Animação Isométrica 3D em 4 atos
-        var captions = [
-          '1. Projeto 3D arquitetônico',
-          '2. Extração Revit / .IFC',
-          '3. Conciliação IA + SINAPI',
-          '4. Orçamento + Gantt prontos',
-        ];
-        var currentAct = 0;
-        var actors = document.querySelectorAll('.iso-actor');
-        var actButtons = document.querySelectorAll('.iso-act-btn');
-        var actCaptionEl = document.getElementById('iso-act-caption');
+        // ============================================================
+        // 1. PORT FIEL DE IsometricHouseSvg + WelcomeIsoIntro (4 atos)
+        // ============================================================
+        function iso(x, y, z) {
+          var cx = 136;
+          var cy = 104;
+          var ux = 11.2;
+          var uy = 5.6;
+          var uz = 11.2;
+          return [
+            Number((cx + (x - y) * ux).toFixed(1)),
+            Number((cy + (x + y) * uy - z * uz).toFixed(1)),
+          ];
+        }
 
-        function setAct(idx) {
-          currentAct = idx;
-          actors.forEach(function (el) {
-            el.classList.toggle('active', Number(el.getAttribute('data-act')) === idx);
-          });
+        function polyPts(coords) {
+          return coords
+            .map(function (c) {
+              return iso(c[0], c[1], c[2]).join(',');
+            })
+            .join(' ');
+        }
+
+        function linePath(coords, close) {
+          var d = coords
+            .map(function (c, i) {
+              var pt = iso(c[0], c[1], c[2]);
+              return (i === 0 ? 'M' : 'L') + pt[0] + ' ' + pt[1];
+            })
+            .join(' ');
+          return close ? d + ' Z' : d;
+        }
+
+        function isoBoxMarkup(o) {
+          var x0 = o.x0, x1 = o.x1, y0 = o.y0, y1 = o.y1, z0 = o.z0, z1 = o.z1;
+          var top = [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
+          var faceY = [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]];
+          var faceX = [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]];
+          var outline = [
+            linePath(top, true),
+            linePath([[x0, y1, z1], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x1, y0, z1]], false),
+            linePath([[x1, y1, z1], [x1, y1, z0]], false),
+          ].join(' ');
+
+          return (
+            '<g class="ob-fill ' + o.fillDelay + '">' +
+              '<polygon points="' + polyPts(faceY) + '" fill="' + o.fillFrontY + '"/>' +
+              '<polygon points="' + polyPts(faceX) + '" fill="' + o.fillFrontX + '"/>' +
+              '<polygon points="' + polyPts(top) + '" fill="' + o.fillTop + '"/>' +
+            '</g>' +
+            '<path style="--ob-len:460" class="ob-draw ' + o.delay + '" d="' + outline + '" ' +
+              'stroke="' + o.stroke + '" stroke-width="' + (o.sw || 1.4) + '" stroke-linejoin="round" stroke-linecap="round"/>'
+          );
+        }
+
+        function buildHouseSvgMarkup() {
+          var sMain = 'var(--ob-iso-stroke)';
+          var sSoft = 'var(--ob-iso-stroke-soft)';
+          var accB = 'var(--ob-iso-accent)';
+          var accG = 'var(--ob-iso-green)';
+          var wTop = 'var(--ob-iso-wall-top)';
+          var wY = 'var(--ob-iso-wall-y)';
+          var wX = 'var(--ob-iso-wall-x)';
+          var slTop = 'var(--ob-iso-slab-top)';
+          var slY = 'var(--ob-iso-slab-y)';
+          var slX = 'var(--ob-iso-slab-x)';
+          var glass = 'var(--ob-iso-glass)';
+          var rail = 'var(--ob-iso-rail)';
+          var plinth = 'var(--ob-iso-plinth)';
+
+          var gridAxes = [
+            linePath([[-1.6, 0, 0], [8.4, 0, 0]]),
+            linePath([[-1.6, 5.6, 0], [8.4, 5.6, 0]]),
+            linePath([[0, -1.2, 0], [0, 6.8, 0]]),
+            linePath([[3.5, -1.2, 0], [3.5, 6.8, 0]]),
+            linePath([[7.2, -1.2, 0], [7.2, 6.8, 0]]),
+          ].join(' ');
+
+          var groundDoor = polyPts([[4.6, 5.42, 0.2], [5.75, 5.42, 0.2], [5.75, 5.42, 2.35], [4.6, 5.42, 2.35]]);
+          var groundSideGlass = polyPts([[7.22, 1.0, 0.35], [7.22, 4.4, 0.35], [7.22, 4.4, 2.35], [7.22, 1.0, 2.35]]);
+          var groundGlassMullions = [
+            linePath([[7.22, 2.13, 0.35], [7.22, 2.13, 2.35]]),
+            linePath([[7.22, 3.26, 0.35], [7.22, 3.26, 2.35]]),
+            linePath([[5.18, 5.42, 0.2], [5.18, 5.42, 2.35]]),
+          ].join(' ');
+
+          var upperFrontGlass = polyPts([[1.8, 4.07, 3.45], [5.8, 4.07, 3.45], [5.8, 4.07, 5.1], [1.8, 4.07, 5.1]]);
+          var upperSideGlass = polyPts([[7.12, 1.1, 3.65], [7.12, 3.1, 3.65], [7.12, 3.1, 5.0], [7.12, 1.1, 5.0]]);
+          var upperMullions = [
+            linePath([[3.1, 4.07, 3.45], [3.1, 4.07, 5.1]]),
+            linePath([[4.45, 4.07, 3.45], [4.45, 4.07, 5.1]]),
+          ].join(' ');
+
+          var balconyFront = polyPts([[0.15, 5.62, 3.08], [7.3, 5.62, 3.08], [7.3, 5.62, 3.92], [0.15, 5.62, 3.92]]);
+          var balconySide = polyPts([[0.15, 4.1, 3.08], [0.15, 5.62, 3.08], [0.15, 5.62, 3.92], [0.15, 4.1, 3.92]]);
+          var balconyPostLines = [
+            linePath([[0.15, 5.62, 3.08], [7.3, 5.62, 3.08]]),
+            linePath([[0.15, 5.62, 3.92], [7.3, 5.62, 3.92]]),
+            linePath([[0.15, 4.1, 3.92], [0.15, 5.62, 3.92]]),
+            linePath([[2.5, 5.62, 3.08], [2.5, 5.62, 3.92]]),
+            linePath([[4.9, 5.62, 3.08], [4.9, 5.62, 3.92]]),
+            linePath([[7.3, 5.62, 3.08], [7.3, 5.62, 3.92]]),
+          ].join(' ');
+
+          var dimLine = [
+            linePath([[8.2, 0.2, 0], [8.2, 0.2, 5.9]]),
+            linePath([[7.9, 0.2, 0], [8.5, 0.2, 0]]),
+            linePath([[7.9, 0.2, 3.08], [8.5, 0.2, 3.08]]),
+            linePath([[7.9, 0.2, 5.9], [8.5, 0.2, 5.9]]),
+          ].join(' ');
+
+          return (
+            '<svg viewBox="0 0 280 200" width="350" height="250" fill="none" aria-hidden="true">' +
+              '<path d="' + gridAxes + '" stroke="' + sSoft + '" stroke-width="0.8" stroke-dasharray="3 3" />' +
+              isoBoxMarkup({ x0: -0.6, x1: 7.8, y0: -0.4, y1: 6.0, z0: -0.22, z1: 0, stroke: sSoft, fillTop: plinth, fillFrontY: wY, fillFrontX: wX, delay: 'ob-d1', fillDelay: 'ob-fill-d1', sw: 1 }) +
+              isoBoxMarkup({ x0: 4.3, x1: 6.1, y0: 5.6, y1: 6.3, z0: 0, z1: 0.2, stroke: sSoft, fillTop: wTop, fillFrontY: wY, fillFrontX: wX, delay: 'ob-d1', fillDelay: 'ob-fill-d1', sw: 1 }) +
+              isoBoxMarkup({ x0: 0.3, x1: 3.6, y0: 0.2, y1: 2.8, z0: 0, z1: 2.75, stroke: sMain, fillTop: wTop, fillFrontY: wY, fillFrontX: wX, delay: 'ob-d1', fillDelay: 'ob-fill-d1', sw: 1.2 }) +
+              isoBoxMarkup({ x0: 0.35, x1: 0.65, y0: 2.5, y1: 2.8, z0: 0, z1: 2.75, stroke: accB, fillTop: slTop, fillFrontY: slY, fillFrontX: slX, delay: 'ob-d2', fillDelay: 'ob-fill-d2', sw: 1.3 }) +
+              isoBoxMarkup({ x0: 0.35, x1: 0.65, y0: 5.05, y1: 5.35, z0: 0, z1: 2.75, stroke: accB, fillTop: slTop, fillFrontY: slY, fillFrontX: slX, delay: 'ob-d2', fillDelay: 'ob-fill-d2', sw: 1.3 }) +
+              isoBoxMarkup({ x0: 3.4, x1: 7.2, y0: 0.2, y1: 5.4, z0: 0, z1: 2.75, stroke: sMain, fillTop: wTop, fillFrontY: wY, fillFrontX: wX, delay: 'ob-d2', fillDelay: 'ob-fill-d1', sw: 1.5 }) +
+              '<g class="ob-fill ob-fill-d2">' +
+                '<polygon points="' + groundDoor + '" fill="' + glass + '"/>' +
+                '<polygon points="' + groundSideGlass + '" fill="' + glass + '"/>' +
+              '</g>' +
+              '<polygon class="ob-draw ob-d3" style="--ob-len:220" points="' + groundDoor + '" stroke="' + accG + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+              '<polygon class="ob-draw ob-d3" style="--ob-len:220" points="' + groundSideGlass + '" stroke="' + accG + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+              '<path style="--ob-len:140" class="ob-draw ob-d3" d="' + groundGlassMullions + '" stroke="' + accG + '" stroke-width="1.1"/>' +
+              isoBoxMarkup({ x0: 0.1, x1: 7.35, y0: 0.0, y1: 5.65, z0: 2.75, z1: 3.08, stroke: accB, fillTop: slTop, fillFrontY: slY, fillFrontX: slX, delay: 'ob-d2', fillDelay: 'ob-fill-d2', sw: 1.5 }) +
+              isoBoxMarkup({ x0: 1.1, x1: 7.1, y0: 0.2, y1: 4.05, z0: 3.08, z1: 5.55, stroke: sMain, fillTop: wTop, fillFrontY: wY, fillFrontX: wX, delay: 'ob-d3', fillDelay: 'ob-fill-d2', sw: 1.5 }) +
+              '<g class="ob-fill ob-fill-d3">' +
+                '<polygon points="' + upperFrontGlass + '" fill="' + glass + '"/>' +
+                '<polygon points="' + upperSideGlass + '" fill="' + glass + '"/>' +
+              '</g>' +
+              '<polygon class="ob-draw ob-d3" style="--ob-len:260" points="' + upperFrontGlass + '" stroke="' + accG + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+              '<polygon class="ob-draw ob-d3" style="--ob-len:200" points="' + upperSideGlass + '" stroke="' + accG + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+              '<path style="--ob-len:140" class="ob-draw ob-d4" d="' + upperMullions + '" stroke="' + accG + '" stroke-width="1.1"/>' +
+              isoBoxMarkup({ x0: 0.95, x1: 7.25, y0: 0.05, y1: 4.25, z0: 5.55, z1: 5.9, stroke: accB, fillTop: slTop, fillFrontY: slY, fillFrontX: slX, delay: 'ob-d3', fillDelay: 'ob-fill-d3', sw: 1.5 }) +
+              isoBoxMarkup({ x0: 2.2, x1: 4.5, y0: 0.5, y1: 2.2, z0: 5.9, z1: 6.5, stroke: sMain, fillTop: wTop, fillFrontY: wY, fillFrontX: wX, delay: 'ob-d4', fillDelay: 'ob-fill-d3', sw: 1.2 }) +
+              '<g class="ob-fill ob-fill-d3">' +
+                '<polygon points="' + balconyFront + '" fill="' + rail + '"/>' +
+                '<polygon points="' + balconySide + '" fill="' + rail + '"/>' +
+              '</g>' +
+              '<path style="--ob-len:280" class="ob-draw ob-d4" d="' + balconyPostLines + '" stroke="' + accG + '" stroke-width="1.3" stroke-linecap="round"/>' +
+              '<path style="--ob-len:160" class="ob-draw ob-d4" d="' + dimLine + '" stroke="' + accB + '" stroke-width="1.1"/>' +
+            '</svg>'
+          );
+        }
+
+        var houseHost = document.getElementById('house-svg-host');
+        function replayHouseSvg() {
+          if (!houseHost) return;
+          houseHost.innerHTML = buildHouseSvgMarkup() + '<div class="ob-scan-beam"></div>';
+        }
+        replayHouseSvg();
+
+        var actorHouse = document.getElementById('actor-house');
+        var actorIfc = document.getElementById('actor-ifc');
+        var actorNivela = document.getElementById('actor-nivela');
+        var actorResults = document.getElementById('actor-results');
+        var nivelaRing = document.getElementById('nivela-ring');
+        var nivelaStatus = document.getElementById('nivela-status-text');
+        var actButtons = document.querySelectorAll('.iso-act-btn');
+
+        var currentAct = 0;
+        var phaseTimer = null;
+        var loopTimer = null;
+
+        function renderAct(act, phase2Sub) {
+          if (actorHouse) {
+            actorHouse.style.opacity = act === 0 ? '1' : '0';
+            actorHouse.style.transform = act === 0 ? 'scale(1)' : 'scale(0.32)';
+          }
+          if (actorIfc) {
+            if (act === 1) {
+              actorIfc.style.opacity = '1';
+              actorIfc.style.transform = 'translate(0px, 0px) scale(1)';
+            } else if (act === 2 && phase2Sub === 'fly') {
+              actorIfc.style.opacity = '1';
+              actorIfc.style.transform = 'translate(-96px, -6px) rotate(-6deg) scale(0.95)';
+            } else if (act === 2 && phase2Sub === 'absorbed') {
+              actorIfc.style.opacity = '0';
+              actorIfc.style.transform = 'translate(92px, -8px) rotate(4deg) scale(0.26)';
+            } else {
+              actorIfc.style.opacity = '0';
+              actorIfc.style.transform = 'scale(0.5)';
+            }
+          }
+          if (actorNivela) {
+            if (act === 2) {
+              actorNivela.style.opacity = '1';
+              actorNivela.style.transform = 'translate(92px, 0px) scale(1)';
+            } else if (act === 3) {
+              actorNivela.style.opacity = '0';
+              actorNivela.style.transform = 'translate(0px, 0px) scale(1.06)';
+            } else {
+              actorNivela.style.opacity = '0';
+              actorNivela.style.transform = 'translate(114px, 0px) scale(0.94)';
+            }
+          }
+          if (nivelaRing) {
+            nivelaRing.style.display = act === 2 && phase2Sub === 'absorbed' ? 'block' : 'none';
+          }
+          if (nivelaStatus) {
+            nivelaStatus.textContent = phase2Sub === 'absorbed' ? 'Projeto lido!' : 'Importando .IFC...';
+          }
+          if (actorResults) {
+            actorResults.style.opacity = act === 3 ? '1' : '0';
+            actorResults.style.transform = act === 3 ? 'scale(1)' : 'scale(0.94)';
+            actorResults.style.pointerEvents = act === 3 ? 'auto' : 'none';
+          }
           actButtons.forEach(function (btn) {
-            btn.classList.toggle('active', Number(btn.getAttribute('data-act')) === idx);
+            btn.classList.toggle('active', Number(btn.getAttribute('data-act')) === act);
           });
-          if (actCaptionEl) actCaptionEl.textContent = captions[idx] || '';
+        }
+
+        function goToAct(nextAct) {
+          if (phaseTimer) clearTimeout(phaseTimer);
+          currentAct = nextAct;
+          if (nextAct === 0) {
+            replayHouseSvg();
+            renderAct(0, 'fly');
+          } else if (nextAct === 2) {
+            renderAct(2, 'fly');
+            phaseTimer = setTimeout(function () {
+              renderAct(2, 'absorbed');
+            }, 620);
+          } else {
+            renderAct(nextAct, 'fly');
+          }
+        }
+
+        function startIntroLoop() {
+          if (loopTimer) clearInterval(loopTimer);
+          var durations = [3200, 1700, 1900, 4200];
+          function scheduleNext() {
+            loopTimer = setTimeout(function () {
+              goToAct((currentAct + 1) % 4);
+              scheduleNext();
+            }, durations[currentAct] || 2800);
+          }
+          scheduleNext();
         }
 
         actButtons.forEach(function (btn) {
           btn.addEventListener('click', function () {
-            setAct(Number(btn.getAttribute('data-act')));
+            if (loopTimer) clearTimeout(loopTimer);
+            goToAct(Number(btn.getAttribute('data-act')));
+            startIntroLoop();
           });
         });
 
-        setInterval(function () {
-          setAct((currentAct + 1) % 4);
-        }, 3200);
+        startIntroLoop();
 
-        // 2. Vitrine interativa de prints reais
+        // Sub-abas do card de resultados no Ato 3
+        var rTabBody = document.getElementById('results-tab-body');
+        var rTabButtons = document.querySelectorAll('.results-tab-btn');
+        var rTabHtml = [
+          '<div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">' +
+              '<span style="border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:5px;padding:2px 8px;font-weight:600">(ARQ) 299 m²</span>' +
+              '<span style="border:1px solid #e5e3dc;background:#f7f6f3;color:#52525b;border-radius:5px;padding:2px 8px">(EST) Estrutura</span>' +
+              '<span style="border:1px solid #e5e3dc;background:#f7f6f3;color:#52525b;border-radius:5px;padding:2px 8px">(HID) · (ELE)</span>' +
+            '</div>' +
+            '<div class="results-row"><span style="color:#52525b">Alvenaria de vedação</span><strong style="color:#18181b">418,4 m²</strong></div>' +
+            '<div class="results-row"><span style="color:#52525b">Concreto fck 25/30 MPa</span><strong style="color:#0f4c5c">64,2 m³</strong></div>' +
+            '<div class="results-row"><span style="color:#52525b">Auditora IA</span><strong style="color:#047857">Compatibilizado</strong></div>' +
+          '</div>',
+          '<div>' +
+            '<div style="display:flex;justify-content:space-between;margin-bottom:6px">' +
+              '<span style="color:#52525b">Orçamento SINAPI + BDI</span>' +
+              '<strong style="color:#0f4c5c">R$ 468.747,51</strong>' +
+            '</div>' +
+            '<div style="height:8px;width:100%;border-radius:999px;background:#f1efea;overflow:hidden;margin-bottom:10px">' +
+              '<div style="height:100%;width:72%;border-radius:999px;background:#0f4c5c"></div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #e5e3dc;padding-top:8px">' +
+              '<div><div style="color:#52525b;font-size:11px">Custo / m²</div><strong style="color:#047857">R$ 1.567</strong></div>' +
+              '<div><div style="color:#52525b;font-size:11px">Mão de Obra</div><strong style="color:#0f4c5c">3.805 h</strong></div>' +
+              '<div><div style="color:#52525b;font-size:11px">Saídas</div><strong>PDF · XLSX</strong></div>' +
+            '</div>' +
+          '</div>',
+          '<div>' +
+            '<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">' +
+              '<span style="width:76px;color:#52525b">Fundações</span>' +
+              '<div style="height:7px;flex:1;background:#f1efea;border-radius:4px"><div style="height:100%;width:100%;background:#059669;border-radius:4px"></div></div>' +
+              '<strong style="color:#047857;width:44px;text-align:right">100%</strong>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">' +
+              '<span style="width:76px;color:#52525b">Estrutura</span>' +
+              '<div style="height:7px;flex:1;background:#f1efea;border-radius:4px"><div style="height:100%;width:72%;background:#d95d24;border-radius:4px"></div></div>' +
+              '<strong style="color:#d95d24;width:44px;text-align:right">Crítico</strong>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">' +
+              '<span style="width:76px;color:#52525b">Cobertura</span>' +
+              '<div style="height:7px;flex:1;background:#f1efea;border-radius:4px"><div style="height:100%;width:45%;background:#0f4c5c;border-radius:4px"></div></div>' +
+              '<strong style="color:#0f4c5c;width:44px;text-align:right">Pré-reboco</strong>' +
+            '</div>' +
+            '<div class="results-row" style="padding-top:6px"><span style="color:#52525b">Feriados municipais ativos</span><strong style="color:#047857">36 etapas · 0 conflitos</strong></div>' +
+          '</div>',
+        ];
+
+        function showResultTab(i) {
+          rTabButtons.forEach(function (b) {
+            b.classList.toggle('active', Number(b.getAttribute('data-rtab')) === i);
+          });
+          if (rTabBody) rTabBody.innerHTML = rTabHtml[i] || rTabHtml[0];
+        }
+        rTabButtons.forEach(function (b) {
+          b.addEventListener('click', function () {
+            showResultTab(Number(b.getAttribute('data-rtab')));
+          });
+        });
+        showResultTab(0);
+
+        // ============================================================
+        // 2. VITRINE DE PRINTS HD
+        // ============================================================
         var tabs = document.querySelectorAll('.showcase-tab');
         var showcaseImg = document.getElementById('showcase-img');
         var showcaseTitle = document.getElementById('showcase-window-title');
@@ -1260,7 +1641,6 @@
           });
         });
 
-        // Lightbox ao clicar na imagem
         var lightbox = document.getElementById('lightbox');
         var lightboxImg = document.getElementById('lightbox-img');
         if (showcaseImg && lightbox && lightboxImg) {
@@ -1273,7 +1653,7 @@
           });
         }
 
-        // 3. Botão copiar link p/ abrir no PC
+        // 3. Copiar link p/ abrir no PC
         var copyBtn = document.getElementById('btn-copy-link');
         if (copyBtn) {
           copyBtn.addEventListener('click', function () {
@@ -1364,9 +1744,7 @@
               linkEl.href = rel.html_url;
             }
           })
-          .catch(function () {
-            // Mantém links de fallback para /releases/latest
-          });
+          .catch(function () {});
       })();
     </script>
   </body>
