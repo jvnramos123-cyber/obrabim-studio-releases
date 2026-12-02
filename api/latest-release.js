@@ -1,19 +1,19 @@
 const FALLBACK_RELEASE = {
-  tag_name: 'v2.5.2',
-  published_at: '2026-12-02T20:02:17Z',
-  html_url: 'https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/tag/v2.5.2',
+  tag_name: 'v2.5.3',
+  published_at: '2026-12-02T21:41:28Z',
+  html_url: 'https://github.com/usenivela/obrabim-studio-releases/releases/tag/v2.5.3',
   assets: [
     {
-      name: 'Nivela.Setup.2.5.2.exe',
-      size: 116950359,
+      name: 'Nivela.Setup.2.5.3.exe',
+      size: 116950491,
       browser_download_url:
-        'https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/download/v2.5.2/Nivela.Setup.2.5.2.exe'
+        'https://github.com/usenivela/obrabim-studio-releases/releases/download/v2.5.3/Nivela.Setup.2.5.3.exe'
     },
     {
-      name: 'Nivela.2.5.2.exe',
-      size: 101505202,
+      name: 'Nivela.2.5.3.exe',
+      size: 101505407,
       browser_download_url:
-        'https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/download/v2.5.2/Nivela.2.5.2.exe'
+        'https://github.com/usenivela/obrabim-studio-releases/releases/download/v2.5.3/Nivela.2.5.3.exe'
     }
   ]
 };
@@ -33,7 +33,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const response = await fetch(
-      'https://api.github.com/repos/jvnramos123-cyber/obrabim-studio-releases/releases/latest',
+      'https://api.github.com/repos/usenivela/obrabim-studio-releases/releases/latest',
       { headers }
     );
 

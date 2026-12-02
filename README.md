@@ -7,11 +7,11 @@
   </p>
 
   <p>
-    <a href="https://jvnramos123-cyber.github.io/obrabim-studio-releases/">
+    <a href="https://usenivela.vercel.app/">
       <img src="https://img.shields.io/badge/Página_Oficial_de_Download-Nivela-D95D24?style=for-the-badge" alt="Página Oficial de Download" />
     </a>
-    <a href="https://github.com/jvnramos123-cyber/obrabim-studio-releases/releases/latest">
-      <img src="https://img.shields.io/github/v/release/jvnramos123-cyber/obrabim-studio-releases?style=for-the-badge&color=0F4C5C&label=Última_Versão" alt="Última Versão" />
+    <a href="https://github.com/usenivela/obrabim-studio-releases/releases/latest">
+      <img src="https://img.shields.io/github/v/release/usenivela/obrabim-studio-releases?style=for-the-badge&color=0F4C5C&label=Última_Versão" alt="Última Versão" />
     </a>
     <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0F4C5C?style=for-the-badge" alt="Windows 10/11 64-bit" />
   </p>
@@ -21,7 +21,7 @@
 
 ## Download Rápido (Windows 10 / 11 · 64-bit)
 
-- **Página oficial com instalação guiada:** **[Acessar Portal de Download do Nivela →](https://jvnramos123-cyber.github.io/obrabim-studio-releases/)**
+- **Página oficial com instalação guiada:** **[Acessar Portal de Download do Nivela →](https://usenivela.vercel.app/)**
 - **Link direto nas Releases:** **[Baixar Última Versão](../../releases/latest)**
   - **`Nivela.Setup.<versão>.exe`** *(Recomendado)* — Instalador completo com atalhos na Área de Trabalho e atualizador automático integrado.
   - **`Nivela.<versão>.exe`** — Versão portátil (executa direto sem instalação).
