@@ -303,6 +303,28 @@
         border-color: var(--teal);
       }
 
+      .btn-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background: var(--emerald);
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        margin-top: 12px;
+        transition: background 0.15s ease;
+      }
+
+      .btn-whatsapp:hover {
+        background: #065f46;
+      }
+
       .hero-smartscreen-hint {
         margin: 10px 0 0;
         font-size: 12.5px;
@@ -953,7 +975,257 @@
         height: auto;
       }
 
+      /* Mini-Simulador SINAPI 10s */
+      .sim-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .sim-controls {
+        display: grid;
+        gap: 16px;
+      }
+
+      .sim-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+
+      .sim-area-badge {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--teal);
+      }
+
+      .sim-range {
+        width: 100%;
+        height: 28px;
+        accent-color: var(--teal);
+        cursor: pointer;
+      }
+
+      .sim-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        gap: 12px;
+      }
+
+      .sim-select {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .sim-seg {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .sim-seg-btn {
+        min-height: 44px;
+        padding: 6px 8px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .sim-seg-btn.active {
+        background: var(--teal);
+        color: #ffffff;
+        border-color: var(--teal);
+      }
+
+      .sim-results {
+        background: #0f4c5c;
+        color: #ffffff;
+        border-radius: 12px;
+        padding: 20px 22px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .sim-total-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #a5f3fc;
+      }
+
+      .sim-total-val {
+        font-size: clamp(26px, 3vw, 34px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-top: 4px;
+      }
+
+      .sim-total-sub {
+        font-size: 12.5px;
+        color: #e2e8f0;
+        margin-top: 4px;
+      }
+
+      .sim-metrics-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .sim-metric small {
+        display: block;
+        font-size: 11px;
+        color: #cbd5e1;
+      }
+
+      .sim-metric strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-top: 2px;
+      }
+
+      .sim-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        font-size: 12px;
+        color: #e2e8f0;
+      }
+
+      .sim-cta-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: var(--orange);
+        color: #ffffff;
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+
+      .sim-cta-link:hover {
+        background: var(--orange-hover);
+      }
+
+      /* Modal Pós-Download Windows SmartScreen */
+      .dl-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 65;
+        background: rgba(15, 23, 42, 0.72);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .dl-modal-backdrop.open {
+        display: flex;
+      }
+
+      .dl-modal {
+        width: 100%;
+        max-width: 540px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px 24px;
+        box-shadow: 0 22px 48px rgba(15, 23, 42, 0.24);
+      }
+
+      .dl-modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .dl-modal-head h2 {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+
+      .dl-modal-close {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .dl-modal-close:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+
+      .dl-steps {
+        margin-top: 16px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .dl-step {
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid #fde68a;
+        background: #fffbeb;
+        color: #78350f;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .dl-modal-foot {
+        margin-top: 14px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
       @media (max-width: 920px) {
+        .sim-card,
+        .sim-row-2 {
+          grid-template-columns: 1fr;
+        }
         .nav-links {
           display: none;
         }
@@ -1052,6 +1324,7 @@
         </a>
 
         <nav class="nav-links" aria-label="Navegação">
+          <a href="#simulador">Simulador SINAPI</a>
           <a href="#telas">Telas reais</a>
           <a href="#para-quem">Para quem é</a>
           <a href="#instalar">Como instalar</a>
@@ -1067,6 +1340,7 @@
       </div>
 
       <nav class="mobile-nav" aria-label="Navegação rápida">
+        <a href="#simulador">Simular obra</a>
         <a href="#telas">Telas reais</a>
         <a href="#para-quem">Para quem é</a>
         <a href="#instalar">Como instalar</a>
@@ -1107,8 +1381,17 @@
               <a href="#instalar" class="link-accent">Veja o passo a passo do SmartScreen →</a>
             </p>
             <div class="mobile-only-action">
+              <a
+                id="btn-whatsapp-link"
+                href="https://wa.me/?text=Baixar%20Nivela%20no%20PC%3A%20https%3A%2F%2Fusenivela.vercel.app%2F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-whatsapp"
+              >
+                Enviar link para meu WhatsApp (abrir no PC)
+              </a>
               <button type="button" id="btn-copy-link" class="btn-ghost">
-                Está no celular? Copiar link para baixar no PC
+                Ou copiar link para baixar depois
               </button>
             </div>
             <div class="trust-strip">
@@ -1241,6 +1524,91 @@
               >
                 Notas da versão →
               </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mini-Simulador SINAPI em 10 segundos -->
+      <section class="section" id="simulador">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Simule um orçamento SINAPI em 10 segundos</h2>
+              <p class="section-sub">
+                Experimente a lógica paramétrica do Nivela por estado antes mesmo de abrir no Windows.
+              </p>
+            </div>
+          </div>
+
+          <div class="sim-card tabular">
+            <div class="sim-controls">
+              <div>
+                <div class="sim-label-row">
+                  <label for="sim-area">Área construída (m²)</label>
+                  <span class="sim-area-badge" id="sim-area-val">180 m²</span>
+                </div>
+                <input
+                  id="sim-area"
+                  class="sim-range"
+                  type="range"
+                  min="60"
+                  max="400"
+                  step="10"
+                  value="180"
+                />
+              </div>
+
+              <div class="sim-row-2">
+                <div>
+                  <div class="sim-label-row"><label for="sim-uf">Estado (SINAPI)</label></div>
+                  <select id="sim-uf" class="sim-select">
+                    <option value="MG" selected>MG · Minas Gerais</option>
+                    <option value="SP">SP · São Paulo</option>
+                    <option value="RJ">RJ · Rio de Janeiro</option>
+                    <option value="PR">PR · Paraná</option>
+                    <option value="SC">SC · Santa Catarina</option>
+                    <option value="RS">RS · Rio Grande do Sul</option>
+                    <option value="BA">BA · Bahia</option>
+                    <option value="GO">GO · Goiás</option>
+                    <option value="DF">DF · Distrito Federal</option>
+                    <option value="CE">CE · Ceará</option>
+                  </select>
+                </div>
+
+                <div>
+                  <div class="sim-label-row"><span>Padrão Construtivo</span></div>
+                  <div class="sim-seg" role="group" aria-label="Padrão construtivo">
+                    <button type="button" class="sim-seg-btn" data-std="economico">Econômico</button>
+                    <button type="button" class="sim-seg-btn active" data-std="medio">Médio</button>
+                    <button type="button" class="sim-seg-btn" data-std="alto">Alto</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-results">
+              <div>
+                <div class="sim-total-label">Orçamento SINAPI Estimado (c/ BDI 22%)</div>
+                <div class="sim-total-val" id="sim-total">R$ 367.200,00</div>
+                <div class="sim-total-sub" id="sim-m2">Custo unitário: R$ 2.040,00 / m²</div>
+              </div>
+
+              <div class="sim-metrics-grid">
+                <div class="sim-metric">
+                  <small>Estrutura Estimada</small>
+                  <strong id="sim-structure">60,7 m³ · 4.914 kg aço</strong>
+                </div>
+                <div class="sim-metric">
+                  <small>Prazo Realista (c/ feriados)</small>
+                  <strong id="sim-months">~9 meses</strong>
+                </div>
+              </div>
+
+              <div class="sim-foot">
+                <span>No Nivela Desktop, esse cálculo sai direto do Revit ou .IFC.</span>
+                <a href="#btn-download-setup" class="sim-cta-link">Testar no meu projeto →</a>
+              </div>
             </div>
           </div>
         </div>
@@ -1512,6 +1880,37 @@
       </button>
       <div class="lightbox-stage">
         <img id="lightbox-img" src="" alt="Prévia ampliada do Nivela" />
+      </div>
+    </div>
+
+    <!-- Modal Pós-Download Windows SmartScreen -->
+    <div
+      class="dl-modal-backdrop"
+      id="post-download-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dl-modal-title"
+    >
+      <div class="dl-modal">
+        <div class="dl-modal-head">
+          <h2 id="dl-modal-title">Download iniciado — 2 cliques no Windows SmartScreen</h2>
+          <button type="button" id="dl-modal-close" class="dl-modal-close" aria-label="Fechar aviso">
+            Fechar ×
+          </button>
+        </div>
+        <div class="dl-steps">
+          <div class="dl-step">
+            <strong>1. Se o Windows exibir a tela azul de proteção:</strong><br />
+            Clique em <strong>Mais informações</strong> (link discreto logo abaixo do texto).
+          </div>
+          <div class="dl-step">
+            <strong>2. Libere a primeira abertura:</strong><br />
+            Clique no botão <strong>Executar assim mesmo</strong>. Em segundos o Nivela instala e cria o atalho na Área de Trabalho.
+          </div>
+        </div>
+        <p class="dl-modal-foot">
+          Esse aviso aparece apenas na 1ª instalação enquanto usamos distribuição gratuita direta. As atualizações seguintes ocorrem dentro do próprio app com verificação SHA-256.
+        </p>
       </div>
     </div>
 
@@ -1883,7 +2282,15 @@
           });
         }
 
-        // 3. Copiar link p/ abrir no PC
+        // 3. Copiar link p/ abrir no PC + WhatsApp mobile handoff
+        var waLink = document.getElementById('btn-whatsapp-link');
+        if (waLink) {
+          var cleanUrl = window.location.origin + window.location.pathname;
+          waLink.href =
+            'https://wa.me/?text=' +
+            encodeURIComponent('Baixar Nivela no PC (Windows): ' + cleanUrl);
+        }
+
         var copyBtn = document.getElementById('btn-copy-link');
         if (copyBtn) {
           copyBtn.addEventListener('click', function () {
@@ -1892,11 +2299,94 @@
               navigator.clipboard.writeText(url).then(function () {
                 copyBtn.textContent = '✓ Link copiado! Cole no WhatsApp ou navegador do PC';
                 setTimeout(function () {
-                  copyBtn.textContent = 'Está no celular? Copiar link para baixar no PC';
+                  copyBtn.textContent = 'Ou copiar link para baixar depois';
                 }, 3200);
               });
             }
           });
+        }
+
+        // 3B. Modal Pós-Download Windows SmartScreen (não bloqueia o download)
+        var dlModal = document.getElementById('post-download-modal');
+        var dlModalClose = document.getElementById('dl-modal-close');
+        var btnSetupTrigger = document.getElementById('btn-download-setup');
+        var btnPortableTrigger = document.getElementById('btn-download-portable');
+        function openDlModal() {
+          if (dlModal) dlModal.classList.add('open');
+        }
+        function closeDlModal() {
+          if (dlModal) dlModal.classList.remove('open');
+        }
+        if (btnSetupTrigger) btnSetupTrigger.addEventListener('click', openDlModal);
+        if (btnPortableTrigger) btnPortableTrigger.addEventListener('click', openDlModal);
+        if (dlModalClose) dlModalClose.addEventListener('click', closeDlModal);
+        if (dlModal) {
+          dlModal.addEventListener('click', function (e) {
+            if (e.target === dlModal) closeDlModal();
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && dlModal && dlModal.classList.contains('open')) {
+            closeDlModal();
+          }
+        });
+
+        // 3C. Mini-Simulador SINAPI em 10 segundos
+        var simArea = document.getElementById('sim-area');
+        var simUf = document.getElementById('sim-uf');
+        var simStdBtns = Array.prototype.slice.call(document.querySelectorAll('.sim-seg-btn'));
+        var currentStd = 'medio';
+        var UF_MULT = {
+          MG: 0.98,
+          SP: 1.06,
+          RJ: 1.07,
+          PR: 1.01,
+          SC: 1.04,
+          RS: 1.03,
+          BA: 0.96,
+          GO: 0.99,
+          DF: 1.05,
+          CE: 0.95
+        };
+        var STD_BASE_M2 = { economico: 1620, medio: 2080, alto: 2790 };
+        function updateSim() {
+          if (!simArea || !simUf) return;
+          var area = Number(simArea.value) || 180;
+          var uf = simUf.value || 'MG';
+          var m2Cost = (STD_BASE_M2[currentStd] || 2080) * (UF_MULT[uf] || 1);
+          var total = area * m2Cost;
+          var concM3 = area * 0.337;
+          var steelKg = Math.round(area * 27.3);
+          var months = Math.max(5, Math.round(4 + area / 36));
+          document.getElementById('sim-area-val').textContent = area + ' m²';
+          document.getElementById('sim-total').textContent =
+            'R$ ' + total.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          document.getElementById('sim-m2').textContent =
+            'Custo unitário (' +
+            uf +
+            '): R$ ' +
+            m2Cost.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+            ' / m²';
+          document.getElementById('sim-structure').textContent =
+            concM3.toFixed(1).replace('.', ',') +
+            ' m³ · ' +
+            steelKg.toLocaleString('pt-BR') +
+            ' kg aço';
+          document.getElementById('sim-months').textContent = '~' + months + ' meses';
+        }
+        if (simArea && simUf) {
+          simArea.addEventListener('input', updateSim);
+          simUf.addEventListener('change', updateSim);
+          simStdBtns.forEach(function (b) {
+            b.addEventListener('click', function () {
+              currentStd = b.getAttribute('data-std') || 'medio';
+              simStdBtns.forEach(function (x) {
+                x.classList.toggle('active', x === b);
+              });
+              updateSim();
+            });
+          });
+          updateSim();
         }
 
         // 4. Auto-fetch da última Release via rota local em cache (evita 403 do GitHub no navegador)
